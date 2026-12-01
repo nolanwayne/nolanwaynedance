@@ -68,10 +68,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .lod .lod-mark { fill: var(--paper); stroke: var(--accent); stroke-width: 1.5; }
 
 /* ---------- Type ---------- */
-.kicker {
-    font-family: var(--text); font-size: 0.78rem; font-weight: 600;
-    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2);
-}
 .display {
     font-family: var(--display); font-weight: 800; text-transform: uppercase;
     line-height: 0.86; letter-spacing: -0.005em;
@@ -91,6 +87,7 @@ p + p { margin-top: 1em; }
 }
 .btn:hover { background: var(--accent); border-color: var(--accent); color: #0d0c0b; }
 .btn-line { background: transparent; color: var(--ink); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .btn-line:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .btn[disabled] { opacity: 0.6; cursor: wait; }
 .arrow { display: inline-block; transition: transform 0.25s var(--ease); }
@@ -171,15 +168,13 @@ a:hover > .arrow, button:hover > .arrow { transform: translateX(5px); }
 .paths a:hover .p-name { color: var(--accent); }
 .hero-note { margin-top: 1.5rem; font-size: 0.98rem; }
 
-/* ---------- Media hero (lessons, weddings) ---------- */
+/* ---------- Media hero (weddings) ---------- */
 .media-hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: var(--on-media); overflow: hidden; background: #0e0c0b; }
 .media-hero video, .media-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .media-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 8, 7, 0.35) 0%, rgba(10, 8, 7, 0.05) 35%, rgba(10, 8, 7, 0.82) 100%); }
 .media-hero .wrap { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); z-index: 2; }
-.media-hero .kicker { color: rgba(244, 239, 230, 0.8); }
 .media-hero h1 { font-size: clamp(3.8rem, 10vw, 9.5rem); margin: 1rem 0 1.5rem; max-width: 12ch; }
 .media-hero h1 em { font-style: normal; color: #d6bb8c; }
-.media-hero .lede { color: rgba(244, 239, 230, 0.9); }
 .media-hero .btn { background: var(--on-media); color: #151210; border-color: var(--on-media); margin-top: 1.75rem; }
 .media-hero .btn:hover { background: var(--accent); border-color: var(--accent); color: #0d0c0b; }
 .media-hero .hero-note { color: rgba(244, 239, 230, 0.82); max-width: 32rem; }
@@ -196,7 +191,7 @@ a:hover > .arrow, button:hover > .arrow { transform: translateX(5px); }
 .sheet .s-tag { font-family: var(--display); font-weight: 700; font-size: 1.15rem; text-transform: uppercase; color: var(--accent); min-width: 3.4rem; }
 .sheet-title { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 0.75rem; }
 
-/* ---------- Styles (lessons) ---------- */
+/* ---------- Styles I teach (home) ---------- */
 .styles { border-top: 1.5px solid var(--ink); }
 .style-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(0, 2fr); gap: 2rem; padding: 2rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
 .style-row h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 0.9; }
@@ -226,24 +221,12 @@ figcaption a { color: var(--accent); }
 .countin p { color: var(--ink-2); font-size: 0.98rem; }
 .countin-note { margin-top: 1.75rem; color: var(--ink-2); font-size: 0.95rem; }
 
-/* ---------- Words: reviews as pull quotes ---------- */
-.quotes { display: grid; gap: clamp(3rem, 6vw, 5rem); }
-.quote { max-width: 52rem; }
-.quote:nth-child(even) { margin-left: auto; text-align: right; }
-.quote p { font-family: var(--quote); font-style: italic; font-weight: 400; font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.2; letter-spacing: -0.01em; }
-.quote cite { display: block; margin-top: 1rem; font-style: normal; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
-.quote cite::before { content: ""; display: inline-block; width: 1.75rem; height: 1.5px; background: var(--accent); vertical-align: middle; margin-right: 0.65rem; }
-.quote:nth-child(even) cite::before { display: none; }
-.quote:nth-child(even) cite::after { content: ""; display: inline-block; width: 1.75rem; height: 1.5px; background: var(--accent); vertical-align: middle; margin-left: 0.65rem; }
+/* ---------- Reviews: "More reviews" disclosure ---------- */
 .more-words { margin-top: clamp(3rem, 6vw, 5rem); border-top: 1.5px solid var(--ink); }
 .more-words summary { list-style: none; cursor: pointer; padding: 1.1rem 0; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
 .more-words summary::-webkit-details-marker { display: none; }
 .more-words summary .arrow { transition: transform 0.3s var(--ease); }
 .more-words[open] summary .arrow { transform: rotate(90deg); }
-.words-cols { columns: 2 22rem; column-gap: 3rem; padding: 1rem 0 0.5rem; }
-.words-cols blockquote { break-inside: avoid; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
-.words-cols blockquote p { font-family: var(--quote); font-style: italic; font-size: 1.2rem; line-height: 1.35; }
-.words-cols cite { display: block; margin-top: 0.5rem; font-style: normal; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
 
 /* Review form, tucked away */
 .leave-word { margin-top: 2.5rem; border-top: 1px solid var(--rule); }
@@ -280,6 +263,7 @@ figcaption a { color: var(--accent); }
 .feature-photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-2); }
 .feature-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter 1.6s ease, transform 1.3s var(--ease); }
 .feature-photo:hover img, .feature-photo.in-color img { filter: none; }
+.kicker { font-family: var(--text); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
 .feature h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(2.4rem, 4.5vw, 3.8rem); line-height: 0.9; margin: 1rem 0 1.25rem; }
 .feature .go { margin-top: 1.5rem; display: inline-flex; gap: 0.5rem; font-weight: 600; text-decoration: none; border-bottom: 1.5px solid var(--accent); padding-bottom: 0.2rem; }
 
@@ -416,7 +400,6 @@ figcaption a { color: var(--accent); }
     .footage figure:not(.wide) figcaption b { font-size: 1.05rem; }
     .countin { grid-template-columns: 1fr; }
     .countin li:nth-child(even) { padding-left: 0 !important; border-left: 0; }
-    .quote p { font-size: 1.55rem; }
     .run-sheet li { grid-template-columns: 7rem minmax(0, 1fr); }
     .paths a { flex-wrap: wrap; gap: 0.25rem 1rem; }
     .paths .p-desc { flex-basis: 100%; order: 3; }
@@ -499,3 +482,104 @@ figcaption a { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
     .noir-hero-media, .noir-hero-content > * { animation: none; }
 }
+
+/* ==========================================================================
+   Home sections without count numerals. The line of dance still reads
+   [data-count] and [data-side]; only the visible numeral is gone.
+   ========================================================================== */
+.sec-head.bare { display: block; }
+.sec-head.bare.is-right p { margin-left: auto; }
+
+/* Reviews: four picks in a 2x2, five small gold stars over each */
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 5vw, 5rem); }
+.pick { border-top: 1px solid var(--rule-strong); padding-top: 1.5rem; display: flex; flex-direction: column; }
+.pick .stars { color: var(--accent); font-size: 0.8rem; letter-spacing: 0.32em; line-height: 1; margin-bottom: 1.1rem; }
+.pick p + p { margin-top: 0; }
+.pick p:not(.stars) { font-family: var(--quote); font-style: italic; font-weight: 400; font-size: clamp(1.25rem, 1.8vw, 1.55rem); line-height: 1.3; letter-spacing: -0.005em; }
+.pick cite { display: block; margin-top: auto; padding-top: 1.1rem; font-style: normal; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+.pick cite::before { content: ""; display: inline-block; width: 1.75rem; height: 1.5px; background: var(--accent); vertical-align: middle; margin-right: 0.65rem; }
+
+/* Featured: press names under the DWTS feature */
+.press { margin-top: clamp(3rem, 6vw, 4.5rem); border-top: 1.5px solid var(--ink); padding-top: 1.25rem; }
+.press ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; }
+.press li { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.1; color: var(--ink-2); }
+
+/* Competition results under the footage */
+.results { margin-top: clamp(3rem, 6vw, 4.5rem); max-width: 46rem; margin-left: auto; }
+
+/* Planning a wedding? */
+.routes { margin-top: 0; }
+.routes a { align-items: center; padding: 1.5rem 0; }
+.routes .p-name { font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: 0.9; min-width: 0; flex: 0 0 auto; width: 40%; }
+.routes .p-desc { font-size: 1.05rem; }
+.routes .arrow { font-size: 1.5rem; color: var(--accent); }
+
+/* Book: heading and buttons left, the facts right */
+.book { align-items: end; }
+.book .contact-facts { margin-top: 0; }
+.book .btn-row { margin-top: 1.75rem; }
+.nowrap { white-space: nowrap; }
+
+/* Instagram: a plain link block */
+
+@media (max-width: 960px) {
+    .book { align-items: start; }
+}
+@media (max-width: 600px) {
+    .picks { grid-template-columns: 1fr; }
+    .routes a { flex-wrap: wrap; gap: 0.5rem 1rem; }
+    .routes .p-name { width: auto; }
+    .results .sheet li { grid-template-columns: 1fr; gap: 0.2rem; }
+    .results .sheet .s-main::after { display: none; }
+    .results .sheet .s-side { text-align: left; padding-left: 4.15rem; }
+}
+
+/* ==========================================================================
+   Weddings: packages, add-ons, and the planner's package pace
+   ========================================================================== */
+/* Packages: a program list, big lesson counts, dotted leaders to the price */
+.pkgs { list-style: none; border-top: 1.5px solid var(--ink); }
+.pkgs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 1rem; align-items: baseline; padding: 1.1rem 0 1.2rem; border-bottom: 1px solid var(--rule); }
+.pkgs .pk-n, .pkgs .pk-price { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(2.6rem, 5vw, 4rem); line-height: 0.9; }
+.pkgs .pk-n { display: flex; align-items: baseline; gap: 0.25em; min-width: 0; }
+.pkgs .pk-n small { font-size: 0.36em; font-weight: 700; color: var(--ink-2); letter-spacing: 0.04em; }
+.pkgs .pk-n::after { content: ""; flex: 1; border-bottom: 1.5px dotted var(--rule-strong); transform: translateY(-0.12em); min-width: 1.5rem; margin-left: 0.2em; }
+.pk-note { margin-top: 1.25rem; font-weight: 600; font-size: 1.05rem; }
+.price + .pk-note { margin-top: 2rem; }
+
+/* Planner: package picker */
+.pk-pick { border: 0; margin-top: 2.25rem; }
+.pk-pick legend { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 0.6rem; }
+.pk-opts { display: flex; align-items: center; }
+.planner .pk-opts label { margin: 0; letter-spacing: 0; text-transform: none; color: var(--ink); font-size: 1rem; position: relative; cursor: pointer; }
+.pk-opts label + label { margin-left: -1.5px; }
+.pk-opts input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pk-opts span { display: block; min-width: 4.25rem; text-align: center; padding: 0.55rem 1rem 0.45rem; border: 1.5px solid var(--rule-strong); font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1; transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+.pk-opts label:hover span { border-color: var(--ink); }
+.pk-opts input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); position: relative; z-index: 1; }
+.pk-opts input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Planner: the pace. Green is easy, brass is great, copper is doable. */
+.pace { --pace: var(--rule-strong); border-left: 3px solid var(--pace); padding: 0.2rem 0 0.2rem 1.25rem; margin-bottom: 2rem; transition: border-color 0.4s ease; }
+.pace[data-state="easy"] { --pace: #8dbf8f; }
+.pace[data-state="great"] { --pace: var(--accent); }
+.pace[data-state="doable"] { --pace: #d9895b; }
+:root[data-theme="light"] .pace[data-state="easy"] { --pace: #3b7743; }
+:root[data-theme="light"] .pace[data-state="doable"] { --pace: #a3512a; }
+.pace-rate { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1; }
+.pace .pace-msg:empty { display: none; }
+.pace .pace-msg { margin-top: 0.55rem; font-weight: 600; color: var(--pace); }
+.pace[data-state="idle"] .pace-msg { color: var(--ink-2); font-weight: 400; }
+.pace .pace-up { margin-top: 0.75rem; }
+.pace-up button { background: none; border: 0; border-bottom: 1.5px solid var(--accent); padding: 0.15rem 0; font-weight: 600; cursor: pointer; text-align: left; }
+.pace-up button:hover { color: var(--accent); }
+
+/* Reviews on Home and Weddings: the picks; the extra reviews tucked under "More reviews" at a smaller size */
+#testimonials .more-words summary { margin-bottom: 0.5rem; }
+.picks-more { padding: 1.5rem 0 1rem; gap: 2.25rem clamp(2rem, 5vw, 5rem); }
+.picks-more .pick p:not(.stars) { font-size: clamp(1.1rem, 1.4vw, 1.25rem); }
+
+/* Weddings: Spotify playlist */
+.playlist { max-width: 760px; margin-left: auto; }
+.playlist iframe { display: block; border: 0; border-radius: 12px; }
+@media (max-width: 760px) { .playlist { margin-left: 0; } }

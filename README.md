@@ -17,7 +17,7 @@ This is a multi-page site sharing one stylesheet and one script for a consistent
 |-------------------------|---------|
 | `index.html`            | **Home / landing.** Full-bleed country shoot portrait hero (scrolls down the photo into black), then a two-path band sending visitors to Weddings or Lessons. Leads with approachability + DWTS Austin credibility. |
 | `weddings.html` | **Weddings.** The wedding first-dance page (how-it-works, testimonials, gallery, wedding FAQ, pricing, contact). |
-| `lessons.html`          | **Lessons.** General, beginner-focused lessons across genres. Country also serves experienced/social dancers (Nolan competed at top levels in country-western). |
+| `lessons.html`          | Redirect stub to `/` (Lessons merged into Home, 2026-12-01). |
 | `styles.css`            | Shared styles for all pages (palette, typography, components). |
 | `main.js`               | Shared interactions (mobile menu, scroll progress, fade-ins, FAQ accordion, smooth scroll, contact + testimonial form handler). |
 | `assets/`               | Images and video (hero + headshot from `assets/Country Shoot/`, wedding/lesson photos, competition photos, country-western clips). |
@@ -34,7 +34,7 @@ The repo root also holds off-site **promo graphics** for Instagram/Facebook + th
 - **Type:** Fraunces (headings) + Montserrat (body).
 - **Components:** hero, cards, testimonials, pricing, lesson formats, inclusive
   (LGBTQ+ friendly) badge, "As Featured In", FAQ accordion, contact form.
-- **Nav (every page):** Home · Weddings · Lessons · About · Contact.
+- **Nav (every page):** Weddings · Book.
 
 ## Domains & redirect
 

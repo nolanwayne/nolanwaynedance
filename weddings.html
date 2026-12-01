@@ -34,7 +34,7 @@
         "description": "Custom wedding first dance choreography in Austin, TX. Ballroom, Country, Swing, and more, for couples of all skill levels.",
         "url": "https://nolanwaynedance.com/weddings",
         "image": "https://nolanwaynedance.com/og-image.jpg",
-        "priceRange": "$120",
+        "priceRange": "$480-$1,440",
         "founder": { "@type": "Person", "name": "Nolan Wayne" },
         "areaServed": { "@type": "City", "name": "Austin, Texas" },
         "address": { "@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US" },
@@ -48,7 +48,7 @@
         "@type": "FAQPage",
         "mainEntity": [
             { "@type": "Question", "name": "We have two left feet. Can you really teach us to dance?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Most of my couples start with zero experience. I break every move into small steps and build from there. I've never had a couple who couldn't do it." } },
-            { "@type": "Question", "name": "How many lessons do we need?", "acceptedAnswer": { "@type": "Answer", "text": "Most couples book 4 to 6. A simple sway with a few highlights takes 2 to 3. A bigger routine with lifts or harder moves takes 6 to 8. We set the number at the consultation." } },
+            { "@type": "Question", "name": "How many lessons do we need?", "acceptedAnswer": { "@type": "Answer", "text": "I'd recommend 8 to 12. That covers a full routine to your song, with time to practice it until it feels easy. 4 fits a simple routine with a few highlights. 12 gives us room to add lifts, dips and extra polish. If you plan on recording your first dance, I'd highly recommend at least 8." } },
             { "@type": "Question", "name": "How far in advance should we book?", "acceptedAnswer": { "@type": "Answer", "text": "Start lessons 2 to 3 months out. That covers learning, practice and polish. I've worked with couples 3 weeks out; the routine scales to the time. Book early for the best lesson times." } },
             { "@type": "Question", "name": "Can you work with any song?", "acceptedAnswer": { "@type": "Answer", "text": "Almost any. The tempo and structure of the song decide the style, and I match the dance to it. I've built routines to everything from Ed Sheeran to classic country. No song yet? I'll help you pick one that works." } },
             { "@type": "Question", "name": "What if one of us is more experienced than the other?", "acceptedAnswer": { "@type": "Answer", "text": "Common. I build the routine around both of you. The stronger dancer gets more to do, the other gets moves they can execute with confidence. On the floor, the gap won't show." } },
@@ -63,10 +63,10 @@
             <a class="wordmark" href="/">Nolan Wayne <span>Dance</span></a>
             <nav aria-label="Main">
                 <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
                     <li><a href="/weddings" aria-current="page">Weddings</a></li>
-                    <li><a href="/lessons">Lessons</a></li>
-                    <li><a href="/#about">About</a></li>
                     <li><a class="nav-book" href="#contact" data-book>Book</a></li>
+                    <li><a href="#contact-form">Contact</a></li>
                 </ul>
             </nav>
             <div class="nav-ctrl">
@@ -82,13 +82,10 @@
                 <source src="assets/hollingsworth-clip.mp4" type="video/mp4">
             </video>
             <div class="wrap">
-                <p class="kicker">For your wedding day</p>
                 <h1 class="display">Wedding first dance <em>lessons in Austin</em></h1>
                 <div class="hero-foot">
                     <div>
-                        <p class="lede">Want custom choreography, or just to feel comfortable on the floor? Start here.</p>
                         <a href="#contact" class="btn" data-book>Book Your Free Consultation <span class="arrow" aria-hidden="true">&rarr;</span></a>
-                        <p class="hero-note">A free 15-min call about your song and timeline.</p>
                     </div>
                     <p class="featured-line">As featured in <strong>Dancing with the Stars Austin</strong>, <strong>The Knot</strong>, <strong>WeddingWire</strong> and <strong>Brides of Austin</strong></p>
                 </div>
@@ -97,51 +94,107 @@
 
         <section class="sec" id="how-it-works" data-count="1" data-side="left">
             <div class="wrap">
-                <div class="sec-head rv">
-                    <span class="count" aria-hidden="true">1</span>
+                <div class="sec-head bare rv">
                     <h2>How it works</h2>
                 </div>
                 <ol class="countin rv">
-                    <li><span class="n">1</span><h3>Consult</h3><p>Fifteen minutes, free. Your song, your date, and how much you want to take on.</p></li>
-                    <li><span class="n">2</span><h3>Choreograph</h3><p>I build the routine around your song and what you can execute.</p></li>
-                    <li><span class="n">3</span><h3>Rehearse</h3><p>We run it until it's automatic. Practice videos between lessons.</p></li>
-                    <li><span class="n">4</span><h3>Perform</h3><p>On the day, you step out and dance. No counting steps in your head, just the two of you.</p></li>
+                    <li><span class="n">1</span><h3>Consult</h3><p><a href="#contact" class="inline-link" data-book>Book a free consult</a> to get started.</p></li>
+                    <li><span class="n">2</span><h3>Pick a package</h3><p>We build a plan around your schedule that gets you ready for your wedding day.</p></li>
+                    <li><span class="n">3</span><h3>Lessons</h3><p>We get together in person or virtually to build your first dance.</p></li>
+                    <li><span class="n">4</span><h3>Dance</h3><p>Let it all shine on the dance floor!</p></li>
                 </ol>
             </div>
         </section>
 
-        <section class="sec" id="planner" data-count="2" data-side="right">
+        <!-- Package prices live here (and in "priceRange" in the JSON-LD above). Currently $120 a lesson. -->
+        <section class="sec" id="pricing" data-count="2" data-side="right">
             <div class="wrap">
-                <div class="sec-head is-right rv">
-                    <span class="count" aria-hidden="true">2</span>
+                <div class="sec-head bare is-right rv" id="packages">
+                    <h2>Packages</h2>
+                </div>
+                <div class="rate">
+                    <div class="rv">
+                        <ul class="pkgs">
+                            <li><span class="pk-n">4 <small>lessons</small></span><span class="pk-price">$480</span></li>
+                            <li><span class="pk-n">8 <small>lessons</small></span><span class="pk-price">$960</span></li>
+                            <li><span class="pk-n">12 <small>lessons</small></span><span class="pk-price">$1,440</span></li>
+                        </ul>
+                        <p class="pk-note">Every lesson is a full hour. Studio lessons often run 45 minutes.</p>
+                        <p class="free-line">The consultation is free.</p>
+                        <a href="#contact" class="btn" data-book>Book Your Free Consultation <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                    </div>
+                    <div class="rate-lists rv">
+                        <div>
+                            <p class="sheet-title">Every package</p>
+                            <ul class="sheet plain">
+                                <li><span class="s-main">Choreography built around your song</span></li>
+                                <li><span class="s-main">Step-by-step instruction for any level</span></li>
+                                <li><span class="s-main">Practice videos to take home</span></li>
+                                <li><span class="s-main">Scheduling around your calendar</span></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="sheet-title">Where</p>
+                            <ul class="sheet">
+                                <li><span class="s-main">In-home</span><span class="s-side">I come to you</span></li>
+                                <li><span class="s-main">Studio</span><span class="s-side">Flexible studio locations across Austin</span></li>
+                                <li><span class="s-main">Virtual</span><span class="s-side">Couples anywhere, over video</span></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="sheet-title">Add-ons</p>
+                            <ul class="sheet">
+                                <li><span class="s-main">Wedding Photography / Videography</span><span class="s-side">Quoted separately</span></li>
+                                <li><span class="s-main">Photo Editing</span><span class="s-side">Quoted separately</span></li>
+                                <li><span class="s-main">Music Editing</span><span class="s-side">Quoted separately</span></li>
+                            </ul>
+                        </div>
+                        <p class="welcome">All couples welcome. LGBTQ+ friendly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec" id="planner" data-count="3" data-side="left">
+            <div class="wrap">
+                <div class="sec-head bare rv">
                     <h2>When's the wedding?</h2>
-                    <p>Pick the date. Here's when to start.</p>
                 </div>
                 <div class="planner rv">
                     <div>
                         <label for="plannerDate">Wedding date</label>
                         <input type="date" id="plannerDate">
+                        <fieldset class="pk-pick">
+                            <legend>Lessons</legend>
+                            <div class="pk-opts">
+                                <label><input type="radio" name="plannerPkg" value="4"><span>4</span></label>
+                                <label><input type="radio" name="plannerPkg" value="8" checked><span>8</span></label>
+                                <label><input type="radio" name="plannerPkg" value="12"><span>12</span></label>
+                            </div>
+                        </fieldset>
                     </div>
                     <div>
+                        <div class="pace" data-state="idle" aria-live="polite">
+                            <p class="pace-rate">Pick your date</p>
+                            <p class="pace-msg"></p>
+                            <p class="pace-up" hidden></p>
+                        </div>
                         <ol class="run-sheet">
                             <li><span class="when" data-step="consult">TBD</span><span>Free consultation</span></li>
                             <li><span class="when" data-step="start">TBD</span><span>First lesson</span></li>
                             <li><span class="when" data-step="final">TBD</span><span>Final run-through</span></li>
                             <li><span class="when" data-step="day">TBD</span><span>Your first dance</span></li>
                         </ol>
-                        <p class="planner-note" aria-live="polite"></p>
                         <a href="#contact" class="btn planner-cta" data-book>Book Your Free Consultation <span class="arrow" aria-hidden="true">&rarr;</span></a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="sec" id="gallery" data-count="3" data-side="left">
+        <section class="sec" id="gallery" data-count="4" data-side="right">
             <div class="wrap">
-                <div class="sec-head rv">
-                    <span class="count" aria-hidden="true">3</span>
-                    <h2>A recent first dance</h2>
-                    <p>A wedding here in Austin.</p>
+                <div class="sec-head bare is-right rv">
+                    <h2>Photos</h2>
                 </div>
                 <div class="album rv">
                     <figure class="a1"><img src="assets/hollingsworth-still-5.jpg" alt="Bride mid-twirl during the first dance" loading="lazy" decoding="async"></figure>
@@ -153,40 +206,86 @@
             </div>
         </section>
 
-        <section class="sec" id="testimonials" data-count="4" data-side="right">
+        <section class="sec" id="testimonials" data-count="5" data-side="left">
             <div class="wrap">
-                <div class="sec-head is-right rv">
-                    <span class="count" aria-hidden="true">4</span>
+                <div class="sec-head bare rv">
                     <h2>Reviews</h2>
                 </div>
-                <div class="quotes">
-                    <blockquote class="quote rv">
+                <div class="picks">
+                    <blockquote class="pick rv">
+                        <p class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
                         <p>"Our song didn't have an obvious beat and I figured it couldn't work. Nolan listened to it and came back with something that just fit. People thought we'd trained for a year."</p>
                         <cite>Allison &amp; Ben, Pflugerville</cite>
                     </blockquote>
-                    <blockquote class="quote rv">
+                    <blockquote class="pick rv">
+                        <p class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
                         <p>"We only had about five weeks and I kind of panicked. Nolan fit us in, kept it simple, and we pulled off a foxtrot that looked way harder than it was."</p>
                         <cite>Kayla &amp; Drew, Cedar Park</cite>
                     </blockquote>
-                    <blockquote class="quote rv">
+                    <blockquote class="pick rv">
+                        <p class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                        <p>"We wanted a country two-step to our song and Nolan nailed it. He kept it simple enough that even my husband looked good out there. The video of our first dance is still my favorite part."</p>
+                        <cite>Rachel &amp; Tyler, Dripping Springs</cite>
+                    </blockquote>
+                    <blockquote class="pick rv">
+                        <p class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
                         <p>"Best decision we made for the wedding, besides the open bar."</p>
                         <cite>The Garzas, Austin</cite>
                     </blockquote>
                 </div>
                 <details class="more-words rv">
                     <summary>More reviews <span class="arrow" aria-hidden="true">&rarr;</span></summary>
-                    <div class="words-cols">
-                        <blockquote><p>"We wanted a country two-step to our song and Nolan nailed it. He kept it simple enough that even my husband looked good out there. The video of our first dance is still my favorite part."</p><cite>Rachel &amp; Tyler, Dripping Springs</cite></blockquote>
-                        <blockquote><p>"Nolan choreographed a waltz for us and it turned out to be one of the most special parts of the entire day. My grandmother was in tears. He was endlessly patient, never once made us feel rushed, and somehow made it both elegant and easy at the same time. We are so grateful we found him."</p><cite>Priya &amp; Marcus, Austin</cite></blockquote>
-                        <blockquote><p>"I was so nervous about our first dance, honestly losing sleep over it. Nolan kept every lesson relaxed and made us feel comfortable the whole way. By the wedding I was excited. Best money we spent."</p><cite>Jen &amp; Alyssa, Round Rock</cite></blockquote>
-                        <blockquote><p>"We asked for swing with a little lift at the end and Nolan made it happen, and made sure we felt confident with it. The crowd went nuts. We're going to keep taking lessons for fun."</p><cite>Brittany &amp; Corey, Cedar Park</cite></blockquote>
-                        <blockquote><p>"Loved working with Nolan. Would recommend to anyone."</p><cite>Cassie &amp; Chris, Austin</cite></blockquote>
-                        <blockquote><p>"My husband will be the first to tell you he has no rhythm, and he dreaded the first dance more than the vows. Nolan was so patient with him, taking it slow and staying with it until everything finally clicked. Watching him confidently spin me in front of all our family and friends is a memory I will treasure forever. Thank you, Nolan, truly."</p><cite>Sarah &amp; Eli, Round Rock</cite></blockquote>
-                        <blockquote><p>"10/10. so fun."</p><cite>Jess &amp; Tom, Buda</cite></blockquote>
-                        <blockquote><p>"We wanted something that felt like us, not a stiff routine. Nolan got our vibe right away and built the dance around it. Our photographer said it was the most fun first dance she'd shot all year."</p><cite>Dana &amp; Liv, Austin</cite></blockquote>
-                        <blockquote><p>"We don't live in Austin so we did the whole thing over video. Wasn't sure about it going in. Nolan watched us through the laptop, fixed the little things, and sent clips to practice. Day of, it came together perfectly."</p><cite>Renee &amp; Aaron, Nashville</cite></blockquote>
-                        <blockquote><p>"Nolan made the whole thing way less scary than I'd built it up to be in my head."</p><cite>Hannah &amp; Will, Dripping Springs</cite></blockquote>
-                        <blockquote><p>"We surprised our families with a dip at the end and the room lost it. Nolan walked us through every bit until we had it. We actually looked like we knew what we were doing."</p><cite>Emily &amp; Cole, Georgetown</cite></blockquote>
+                    <div class="picks picks-more">
+                        <blockquote class="pick">
+                            <p class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                            <p>"Nolan choreographed a waltz for us and it turned out to be one of the most special parts of the entire day. My grandmother was in tears. He was endlessly patient, never once made us feel rushed, and somehow made it both elegant and easy at the same time. We are so grateful we found him."</p>
+                            <cite>Priya &amp; Marcus, Austin</cite>
+                        </blockquote>
+                        <blockquote class="pick">
+                            <p class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                            <p>"I was so nervous about our first dance, honestly losing sleep over it. Nolan kept every lesson relaxed and made us feel comfortable the whole way. By the wedding I was excited. Best money we spent."</p>
+                            <cite>Jen &amp; Alyssa, Round Rock</cite>
+                        </blockquote>
+                        <blockquote class="pick">
+                            <p class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                            <p>"We asked for swing with a little lift at the end and Nolan made it happen, and made sure we felt confident with it. The crowd went nuts. We're going to keep taking lessons for fun."</p>
+                            <cite>Brittany &amp; Corey, Cedar Park</cite>
+                        </blockquote>
+                        <blockquote class="pick">
+                            <p class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                            <p>"Loved working with Nolan. Would recommend to anyone."</p>
+                            <cite>Cassie &amp; Chris, Austin</cite>
+                        </blockquote>
+                        <blockquote class="pick">
+                            <p class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                            <p>"My husband will be the first to tell you he has no rhythm, and he dreaded the first dance more than the vows. Nolan was so patient with him, taking it slow and staying with it until everything finally clicked. Watching him confidently spin me in front of all our family and friends is a memory I will treasure forever. Thank you, Nolan, truly."</p>
+                            <cite>Sarah &amp; Eli, Round Rock</cite>
+                        </blockquote>
+                        <blockquote class="pick">
+                            <p class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                            <p>"10/10. so fun."</p>
+                            <cite>Jess &amp; Tom, Buda</cite>
+                        </blockquote>
+                        <blockquote class="pick">
+                            <p class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                            <p>"We wanted something that felt like us, not a stiff routine. Nolan got our vibe right away and built the dance around it. Our photographer said it was the most fun first dance she'd shot all year."</p>
+                            <cite>Dana &amp; Liv, Austin</cite>
+                        </blockquote>
+                        <blockquote class="pick">
+                            <p class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                            <p>"We don't live in Austin so we did the whole thing over video. Wasn't sure about it going in. Nolan watched us through the laptop, fixed the little things, and sent clips to practice. Day of, it came together perfectly."</p>
+                            <cite>Renee &amp; Aaron, Nashville</cite>
+                        </blockquote>
+                        <blockquote class="pick">
+                            <p class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                            <p>"Nolan made the whole thing way less scary than I'd built it up to be in my head."</p>
+                            <cite>Hannah &amp; Will, Dripping Springs</cite>
+                        </blockquote>
+                        <blockquote class="pick">
+                            <p class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                            <p>"We surprised our families with a dip at the end and the room lost it. Nolan walked us through every bit until we had it. We actually looked like we knew what we were doing."</p>
+                            <cite>Emily &amp; Cole, Georgetown</cite>
+                        </blockquote>
                     </div>
                 </details>
                 <details class="leave-word">
@@ -212,15 +311,25 @@
             </div>
         </section>
 
-        <section class="sec" id="faq" data-count="5" data-side="left">
+        <section class="sec" id="songs" data-count="6" data-side="right">
             <div class="wrap">
-                <div class="sec-head rv">
-                    <span class="count" aria-hidden="true">5</span>
+                <div class="sec-head bare is-right rv">
+                    <h2>Possible first dances</h2>
+                </div>
+                <div class="playlist rv">
+                    <iframe title="Wedding songs playlist on Spotify" src="https://open.spotify.com/embed/playlist/43eWkIiNDbimyD35iong1G?utm_source=generator&amp;theme=0" width="100%" height="452" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec" id="faq" data-count="7" data-side="left">
+            <div class="wrap">
+                <div class="sec-head bare rv">
                     <h2>Questions</h2>
                 </div>
                 <dl class="qa">
                     <div class="rv"><dt>We have two left feet. Can you really teach us to dance?</dt><dd>Yes. Most of my couples start with zero experience. I break every move into small steps and build from there. I've never had a couple who couldn't do it.</dd></div>
-                    <div class="rv"><dt>How many lessons do we need?</dt><dd>Most couples book 4 to 6. A simple sway with a few highlights takes 2 to 3. A bigger routine with lifts or harder moves takes 6 to 8. We set the number at the consultation.</dd></div>
+                    <div class="rv"><dt>How many lessons do we need?</dt><dd>I'd recommend 8 to 12. That covers a full routine to your song, with time to practice it until it feels easy. 4 fits a simple routine with a few highlights. 12 gives us room to add lifts, dips and extra polish. If you plan on recording your first dance, I'd highly recommend at least 8.</dd></div>
                     <div class="rv"><dt>How far in advance should we book?</dt><dd>Start lessons 2 to 3 months out. That covers learning, practice and polish. I've worked with couples 3 weeks out; the routine scales to the time. Book early for the best lesson times.</dd></div>
                     <div class="rv"><dt>Can you work with any song?</dt><dd>Almost any. The tempo and structure of the song decide the style, and I match the dance to it. I've built routines to everything from Ed Sheeran to classic country. No song yet? I'll help you pick one that works.</dd></div>
                     <div class="rv"><dt>What if one of us is more experienced than the other?</dt><dd>Common. I build the routine around both of you. The stronger dancer gets more to do, the other gets moves they can execute with confidence. On the floor, the gap won't show.</dd></div>
@@ -229,54 +338,18 @@
             </div>
         </section>
 
-        <section class="sec" id="pricing" data-count="6" data-side="right">
-            <div class="wrap">
-                <div class="sec-head is-right rv">
-                    <span class="count" aria-hidden="true">6</span>
-                    <h2>Pricing</h2>
-                </div>
-                <div class="rate">
-                    <div class="rv">
-                        <p class="price">$120<small>/ hour</small></p>
-                        <p class="free-line">The consultation is free.</p>
-                        <p class="lede">15 minutes on the phone about your song and timeline. Most couples book 4 to 6 lessons. I build the plan around your date.</p>
-                        <a href="#contact" class="btn" data-book>Book Your Free Consultation <span class="arrow" aria-hidden="true">&rarr;</span></a>
-                    </div>
-                    <div class="rate-lists rv">
-                        <div>
-                            <p class="sheet-title">Every package</p>
-                            <ul class="sheet plain">
-                                <li><span class="s-main">Choreography built around your song</span></li>
-                                <li><span class="s-main">Step-by-step instruction for any level</span></li>
-                                <li><span class="s-main">Practice videos to take home</span></li>
-                                <li><span class="s-main">Scheduling around your calendar</span></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <p class="sheet-title">Where</p>
-                            <ul class="sheet">
-                                <li><span class="s-main">In-home</span><span class="s-side">I come to you</span></li>
-                                <li><span class="s-main">Studio</span><span class="s-side">Partner studios across Austin</span></li>
-                                <li><span class="s-main">Virtual</span><span class="s-side">Couples anywhere, over video</span></li>
-                            </ul>
-                        </div>
-                        <p class="welcome">All couples welcome. LGBTQ+ friendly.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="sec" id="contact" data-count="7" data-side="left">
+        <section class="sec" id="contact" data-count="8" data-side="right">
             <div class="wrap">
                 <div class="contact">
                     <div class="rv" data-lod-head>
-                        <span class="count" aria-hidden="true">7</span>
                         <h2>Book the free <em>consultation.</em></h2>
-                        <p class="lede">Start with a free 15-min consultation call. Tell me about your wedding and your song, and I'll walk you through how it works.</p>
-                        <a href="#contact-form" class="btn" data-book>Pick a Time <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                        <div class="btn-row">
+                            <a href="#contact-form" class="btn" data-book>Free Consult <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                            <a href="https://cal.com/nolanwaynedance/lesson" class="btn btn-line" data-book="lesson" target="_blank" rel="noopener">Book a Lesson <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                        </div>
                         <ul class="contact-facts">
                             <li>Austin, Texas. Virtual lessons anywhere.</li>
-                            <li>Weekdays, noon to 4pm Central. Or send a message below and I'll reply within 24 hours.</li>
+                            <li>Weekdays noon to 8pm, weekends 1 to 8pm, Central time. Or send a message below and I'll reply within 24 hours.</li>
                         </ul>
                     </div>
                     <form id="contact-form" class="web3-form rv" data-success="Got it. I'll reply within 24 hours." action="https://api.web3forms.com/submit" method="POST">
@@ -288,6 +361,7 @@
                         <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" required autocomplete="email" placeholder="you@email.com"></div>
                         <div class="field"><label for="phone">Phone <span class="opt">(optional)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(512) 555-0123"></div>
                         <div class="field"><label for="date">Wedding date</label><input type="text" id="date" name="wedding_date" placeholder="October 15, 2026"></div>
+                        <input type="hidden" name="package" id="pkgField" value="" disabled>
                         <div class="field"><label for="message">Your song and plans</label><textarea id="message" name="message" placeholder="What song are you considering? Any ideas for the dance?"></textarea></div>
                         <button type="submit" class="btn">Send Message <span class="arrow" aria-hidden="true">&rarr;</span></button>
                         <div class="form-result" role="status" aria-live="polite" hidden></div>
@@ -302,11 +376,10 @@
             <div class="foot-in">
                 <div>
                     <a class="wordmark" href="/">Nolan Wayne <span>Dance</span></a>
-                    <p>Private dance lessons and wedding first dances. Austin, Texas, and online.</p>
                 </div>
                 <div>
                     <p class="sheet-title">Pages</p>
-                    <ul><li><a href="/weddings">Weddings</a></li><li><a href="/lessons">Lessons</a></li><li><a href="/#about">About</a></li></ul>
+                    <ul><li><a href="/weddings">Weddings</a></li><li><a href="/#lessons">Lessons</a></li><li><a href="/#about">About</a></li></ul>
                 </div>
                 <div>
                     <p class="sheet-title">Contact</p>

@@ -12,6 +12,16 @@
       "source": "/wedding-services.html",
       "destination": "/weddings",
       "permanent": true
+    },
+    {
+      "source": "/lessons",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/lessons.html",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [

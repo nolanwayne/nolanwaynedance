@@ -30,8 +30,18 @@ Nolan Wayne. The site is also the portfolio piece for Nolan's dev business, **Wa
 - **Rate:** $120 / hr (changed 2026-11-02 from $90 / 45 min).
 - **The hook is free:** a free 15-min consult call, booked on Cal.com (since 2026-11-02; Nolan has
   no fixed lesson location right now). Every Book button opens the scheduler
-  (`nolanwaynedance/consult`, account `nolanwaynedance`, weekdays noon to 4pm Central, Google
+  (`nolanwaynedance/consult`, account `nolanwaynedance`, weekdays noon to 8pm and weekends 1 to 8pm Central, Google
   Calendar connected). The contact form stays as "send a message" for people who'd rather write.
+- **Cal.com API:** key in `~/.config/calcom/key.env` (`CAL_API_KEY`, outside the repo; never
+  commit or print it). Use it for any Cal.com change: `api.cal.com/v2`, header
+  `Authorization: Bearer $CAL_API_KEY`. Schedule "Working hours" (id 2589394) is the default;
+  holidays are date overrides marked unavailable (Christmas Eve/Day, New Year's Eve/Day, Easter,
+  Memorial Day, July 4, Labor Day, Thanksgiving), set through 2027.
+- **Paid lessons book directly** at `nolanwaynedance/lesson` (Cal.com event 8127051, since
+  2026-11-30): 60 min, $120 paid at the lesson, 15-min buffer after, 12-hour minimum notice,
+  location "Austin, TX. Exact place confirmed after booking."
+- **Share nolanwaynedance.com/book, never a cal.com link.** Cal.com's own preview card reads
+  "Meet Nolan Wayne" and can't be changed; `/book` has its own "Book a Time" preview.
 - **Promo cards** (`promo-*.jpg`, built by `make_promo_cards.py`; regenerate, never hand-edit):
   show "Book a FREE Introductory Lesson"; keep the price and any dated promo off the art.
   Fine for Instagram, Facebook feed and the website, with captions in `social-captions.md`.
@@ -45,10 +55,12 @@ Nolan Wayne. The site is also the portfolio piece for Nolan's dev business, **Wa
 
 ## Site and hosting
 
-- Static site, plain HTML/CSS/JS, no build step. Pages: `index.html` (Home), `weddings.html`,
-  `lessons.html`, `404.html`; shared `styles.css` and `main.js`.
-- Clean URLs: `/`, `/weddings`, `/lessons` (Vercel `cleanUrls`; old `.html` and
-  `/wedding-services` addresses redirect permanently). Internal links use the clean form.
+- Static site, plain HTML/CSS/JS, no build step. Pages: `index.html` (Home, which also carries
+  lessons), `weddings.html`, `book.html`, `404.html`; shared `styles.css` and `main.js`.
+  `lessons.html` is only a redirect stub to `/` for GitHub Pages (2026-12-01).
+- Clean URLs: `/`, `/weddings`, `/book` (Vercel `cleanUrls`; old `.html`, `/wedding-services`
+  and `/lessons` addresses redirect permanently). Internal links use the clean form; lessons
+  links point to `/#lessons`. Nav: Home, Weddings, Book, Contact.
 - **Workflow: test before live.** Work on the `testing` branch and push. Vercel (team
   waynestudios, project `nolanwaynedance`) deploys it to **test.nolanwaynedance.com**
   (behind Vercel login, noindex). Merge to `main` only when Nolan approves.
@@ -66,17 +78,27 @@ Nolan Wayne. The site is also the portfolio piece for Nolan's dev business, **Wa
   `[data-count]` section) runs down the margin on the section's `data-side` and crosses between
   sections, drawing with scroll. New sections need `data-count` and alternating `data-side`.
 - Section headers are counts: `.count` numeral plus `h2`; right-side sections use `.sec-head.is-right`.
+  **Home has no numerals** (Nolan, 2026-12-01): its headers are `.sec-head.bare`, and its sections keep
+  `data-count`/`data-side` only for the line. Home order (2026-12-01, Lessons merged in): hero,
+  Reviews, Meet Nolan, Styles I teach (`#lessons`), How it works, Pricing, Featured (DWTS Austin
+  plus the As Featured In names), Competition, Planning a wedding? (one link to /weddings),
+  Questions, Book a free consult, Send a message, Instagram (the live Behold feed; keep it).
   "How it works" steps are numbered 1-4 (a 5-8 count-in was tried; too obscure for beginners).
 - **Home hero is the original banner, kept on purpose** (`.noir-hero`: full-bleed portrait, Fraunces
   headline, Montserrat buttons, settle-in and drift, headline fades on scroll). Don't restyle it.
-  Weddings and Lessons use the new layout with video heroes; Nolan prefers their flow.
+  Weddings uses the new layout with a video hero; Nolan prefers its flow.
 - Kept from the original site: noir default with brass/gold accents (`--accent`), grayscale photos that turn to color on hover,
   fade-in reveals. Light mode is opt-in via the toggle.
 - Type: Big Shoulders Display, Familjen Grotesk, Newsreader italic (reviews). Self-hosted in `fonts/`.
-- Components: `.sheet` program lists with dotted leaders, `.countin`, `.quote` pull quotes, `.qa`,
+- Components: `.sheet` program lists with dotted leaders, `.countin`, `.picks` reviews, `.qa`,
   `.rate`, `.footage` (no device frames), `.album`.
-- Don't reintroduce: card grids, star ratings, icon trios, ✦ dividers, sheen or magnetic buttons,
-  word-split headline reveals, cursor spotlights.
+- Don't reintroduce: card grids, icon trios, ✦ dividers, sheen or magnetic buttons,
+  word-split headline reveals, cursor spotlights. One exception Nolan asked for (2026-12-01): the
+  Reviews sections on Home and Weddings are a 2x2 of four quotes (`.picks`), each with a small row
+  of five gold stars over a thin rule (all reviews are real 5-star ratings). Keep it typographic
+  (Newsreader italic, no boxes, no backgrounds).
+- Nolan is independent: no fixed studio, no "partner studios". Lessons are in-home, at a place
+  he names, or virtual.
 - The full-red redesign and the original build are both in git history (branch
   `redesign-line-of-dance`, commit `eb5ad16`).
 

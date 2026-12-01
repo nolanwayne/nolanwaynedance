@@ -262,59 +262,120 @@
     }
 
     /* ---------- First dance planner (weddings) ----------
-       Consultation a week before the first lesson; first lesson about ten
-       weeks out (the FAQ says two to three months); final run-through a week
-       before the wedding. */
+       Wedding date plus package (4, 8 or 12 lessons) gives the lessons per
+       week needed from today: up to 1 is easy, up to 2 is great, more is
+       doable. The run sheet counts back from the wedding: final run-through
+       a week out, first lesson far enough back to fit the package at that
+       pace, consultation a week before the first lesson. */
     const dateIn = document.getElementById('plannerDate');
     if (dateIn) {
         const sheet = document.querySelector('.run-sheet');
-        const note = document.querySelector('.planner-note');
+        const pace = document.querySelector('.pace');
+        const rateEl = pace.querySelector('.pace-rate');
+        const msgEl = pace.querySelector('.pace-msg');
+        const upEl = pace.querySelector('.pace-up');
         const cta = document.querySelector('.planner-cta');
+        const pkgField = document.getElementById('pkgField');
+        const radios = Array.from(document.querySelectorAll('input[name="plannerPkg"]'));
+        const sizes = radios.map((r) => +r.value);
         const DAY = 86400000;
         const today = new Date(); today.setHours(0, 0, 0, 0);
         const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
         dateIn.min = iso(new Date(today.getTime() + DAY));
         const fmt = (d, y) => d.toLocaleDateString('en-US', y ? { month: 'short', day: 'numeric', year: 'numeric' } : { weekday: 'short', month: 'short', day: 'numeric' });
+        const long = (d) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
         const set = (k, v) => { sheet.querySelector('[data-step="' + k + '"]').textContent = v; };
+        const perWeek = (n, days) => n / (days / 7);
+        const MSG = {
+            easy: 'Easy! 1x lesson a week until your wedding day!',
+            great: 'Great! 2x lessons a week will get you ready in no time!',
+            doable: 'Doable! Book today to make sure we can get started ASAP!'
+        };
         let chosen = null;
-        dateIn.addEventListener('change', () => {
+        const pkg = () => { const r = radios.find((x) => x.checked); return r ? +r.value : 8; };
+        const show = (state, rate, msg) => { pace.dataset.state = state; rateEl.textContent = rate; msgEl.textContent = msg; };
+        const span = (days) => days >= 14 ? Math.floor(days / 7) + ' weeks' : days + (days === 1 ? ' day' : ' days');
+
+        function update() {
+            const n = pkg();
+            if (pkgField) { pkgField.value = n + ' lessons'; pkgField.disabled = false; }
+            if (cta) cta.dataset.package = n + ' lessons';
+            upEl.hidden = true;
+            upEl.textContent = '';
             const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateIn.value);
-            if (!m) return;
-            const wed = new Date(+m[1], +m[2] - 1, +m[3]);
-            const days = Math.round((wed - today) / DAY);
-            chosen = wed;
-            sheet.classList.add('ready');
-            if (days <= 0) {
-                ['consult', 'start', 'final', 'day'].forEach((k) => set(k, '-'));
-                note.textContent = 'That date has passed. Pick an upcoming one.';
+            if (!m) {
+                chosen = null;
+                sheet.classList.remove('ready');
+                ['consult', 'start', 'final', 'day'].forEach((k) => set(k, 'TBD'));
+                show('idle', 'Pick your date', '');
                 return;
             }
-            const start = new Date(wed.getTime() - 70 * DAY);
-            const consult = new Date(start.getTime() - 7 * DAY);
+            const wed = new Date(+m[1], +m[2] - 1, +m[3]);
+            const days = Math.round((wed - today) / DAY);
+            sheet.classList.add('ready');
+            if (days <= 0) {
+                chosen = null;
+                ['consult', 'start', 'final', 'day'].forEach((k) => set(k, '-'));
+                show('idle', days === 0 ? 'That\'s today' : 'That date has passed', 'Pick an upcoming date.');
+                return;
+            }
+            chosen = wed;
             set('day', fmt(wed, true));
             set('final', days > 10 ? fmt(new Date(wed.getTime() - 7 * DAY)) : 'Day before');
-            if (days < 21) {
+
+            if (n > days) {
                 set('consult', 'Today'); set('start', 'This week');
-                note.textContent = 'Under three weeks is tight. We keep the routine simple. Book today.';
-            } else if (consult <= today) {
-                set('consult', 'This week'); set('start', 'Next week');
-                note.textContent = 'You are inside the ideal window. Most couples need 4 to 6 lessons. Start now.';
-            } else {
-                set('consult', fmt(consult)); set('start', fmt(start));
-                note.textContent = 'Plenty of time. Booking early secures the lesson times you want.';
+                show('doable', n + ' lessons in ' + span(days), 'That\'s more lessons than days. Book today to set a plan that fits.');
+                return;
             }
-        });
+            const r = perWeek(n, days);
+            const level = r <= 1 ? 'easy' : (r <= 2 ? 'great' : 'doable');
+            show(level, n + ' lessons in ' + span(days), MSG[level]);
+
+            if (level === 'doable') {
+                set('consult', 'Today'); set('start', 'This week');
+            } else {
+                const weeks = level === 'easy' ? n : Math.ceil(n / 2);
+                const start = new Date(wed.getTime() - weeks * 7 * DAY);
+                const consult = new Date(start.getTime() - 7 * DAY);
+                if (consult <= today) {
+                    set('consult', 'This week');
+                    set('start', start.getTime() <= today.getTime() + 7 * DAY ? 'Next week' : fmt(start));
+                } else {
+                    set('consult', fmt(consult)); set('start', fmt(start));
+                }
+            }
+
+            /* The upsell: the next package up, if it fits at 2 lessons a week or less */
+            const next = sizes.find((s) => s > n);
+            if (next && next <= days && perWeek(next, days) <= 2) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.innerHTML = next + ' lessons fit too, at ' + (perWeek(next, days) <= 1 ? '1' : '2') + ' a week. <span class="arrow" aria-hidden="true">&rarr;</span>';
+                b.addEventListener('click', () => {
+                    const t = radios.find((x) => +x.value === next);
+                    if (t) { t.checked = true; update(); }
+                });
+                upEl.appendChild(b);
+                upEl.hidden = false;
+            }
+        }
+        dateIn.addEventListener('change', update);
+        dateIn.addEventListener('input', update);
+        radios.forEach((r) => r.addEventListener('change', update));
+        update();
         if (cta) cta.addEventListener('click', () => {
-            if (chosen) cta.dataset.weddingDate = chosen.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+            if (chosen) cta.dataset.weddingDate = long(chosen);
+            else delete cta.dataset.weddingDate;
             const f = document.querySelector('#contact input[name="wedding_date"]');
-            if (f && chosen && !f.value) f.value = chosen.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+            if (f && chosen && !f.value) f.value = long(chosen);
         });
     }
 
-    /* ---------- Booking: Cal.com scheduler for the free 15-min call ----------
+    /* ---------- Booking: Cal.com scheduler for the free 15-min consult ----------
        Book buttons carry [data-book]. If the scheduler hasn't loaded, the
        button falls back to its href (the contact form). */
-    const CAL_LINK = 'nolanwaynedance/consult';
+    const CAL_LINKS = { consult: 'nolanwaynedance/consult', lesson: 'nolanwaynedance/lesson' };
     const isDark = () => root.getAttribute('data-theme') !== 'light';
     function loadCal() {
         if (window.Cal) return;
@@ -330,14 +391,15 @@
         const later = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
         later(loadCal);
         const path = location.pathname;
-        const interest = /wedding/.test(path) ? 'Wedding first dance' : (/lessons/.test(path) ? 'Dance lessons' : '');
+        const interest = /wedding/.test(path) ? 'Wedding first dance' : '';
         bookBtns.forEach((el) => el.addEventListener('click', (e) => {
             if (!window.Cal || !window.Cal.ns || !window.Cal.ns.consult) return;
             e.preventDefault();
             const config = { layout: 'month_view', theme: isDark() ? 'dark' : 'light' };
             if (interest) config.interest = interest;
             if (el.dataset.weddingDate) config['wedding-date'] = el.dataset.weddingDate;
-            window.Cal.ns.consult('modal', { calLink: CAL_LINK, config });
+            if (el.dataset.package) config.package = el.dataset.package;
+            window.Cal.ns.consult('modal', { calLink: CAL_LINKS[el.dataset.book] || CAL_LINKS.consult, config });
         }));
     }
 

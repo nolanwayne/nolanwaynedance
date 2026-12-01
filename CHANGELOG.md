@@ -2,6 +2,37 @@
 
 All notable changes to the Nolan Wayne Dance website (formerly Dance by Nolan, originally First Dance by Nolan).
 
+## 2026-12-01 (testing)
+
+- Lessons merged into Home. Home order: Reviews, Meet Nolan, Styles I teach, How it works, Pricing, Featured, Competition, Planning a wedding?, Questions, Book a free consult, Send a message, Instagram.
+- Home Reviews: picks are Linda, Kevin Boyd, Michelle Tran, Nina & Pete; the other twelve (Lessons reviews plus Allison & Ben and Kayla & Drew) under "More reviews". The "Took a lesson with me?" form moved to Home.
+- Home Pricing: $120 / hour with "Every lesson is a full hour. Studio lessons often run 45 minutes." "Where" and the FAQ no longer mention partner studios: in-home, a location Nolan chooses in Austin, or virtual.
+- Home title, meta and JSON-LD now target dance lessons in Austin as well as weddings; FAQPage JSON-LD added for the lesson Questions.
+- `/lessons` and `/lessons.html` redirect permanently to `/` (vercel.json). `lessons.html` is now a noindex redirect stub for GitHub Pages. Removed from the sitemap.
+- Nav on Home and Weddings is Weddings and Book. Footer "Lessons" links to `/#lessons`. 404 buttons: Home, Weddings, Book.
+- Removed per the no-eyebrow, no-subtext rule: the Featured kicker, the Competition subtitle, the Book and Send a message ledes, and the Home footer tagline.
+- Nav on Home and Weddings: Home, Weddings, Book, Contact. Home reviews are lessons only (wedding reviews live on Weddings). Lesson locations read "Flexible studio locations across Austin" on Home and Weddings.
+- Removed dead CSS (`.quote` pull quotes, `.words-cols`, `.kicker`, media-hero kicker and lede) and the Lessons branch of the booking interest in main.js.
+
+- Home reordered: Reviews, Meet Nolan, Featured, Competition, Lessons or a wedding?, Book a free consult, Send a message, Instagram. No section numerals on Home; the gold line still runs.
+- Reviews: four picks in a 2x2 with five small gold stars each (Allison & Ben, Linda, Kayla & Drew, Michelle Tran).
+- Featured: Dancing with the Stars Austin plus the As Featured In names.
+- Competition section (videos, photos, results) moved from Lessons to Home. Lessons sections renumbered 1-6.
+- Booking and the contact form are now separate sections. Instagram is a plain link to @n.wayne_; the Behold feed widget and its script are removed.
+- Weddings: packages of 4, 8 and 12 lessons ($480, $960, $1,440 at $120 a lesson) replace the hourly rate, with the line "Every lesson is a full hour. Studio lessons often run 45 minutes." Add-ons quoted separately: wedding photography or videography, photo editing, music editing. "Where" no longer lists a studio. FAQ "How many lessons" now recommends 8 to 12.
+- Weddings: "Possible first dances" Spotify playlist (Wedding Songs 2026) before Questions. Consult booking form has an optional "Package you're considering" question; the planner fills it.
+- Weddings: sections reordered (How it works, Packages, When's the wedding?, Photos, Reviews, Questions, Book). No section numerals, eyebrows or subtitles (hero note and footer tagline removed too); the gold line still runs.
+- Weddings reviews in the Home style: four picks in a 2x2 with gold stars, the other ten under "More reviews" in the same style.
+- Weddings: How it works uses Nolan's steps (Consult, Pick a package, Lessons, Dance). The planner takes a package and shows the lessons per week needed: green for 1 a week or less, brass up to 2, copper above 2, plus a nudge to the next package when it fits at 2 a week. The planner button passes the wedding date and package to the consult scheduler and the contact form.
+- Weddings FAQ "How many lessons do we need?" rewritten for packages (page and JSON-LD). JSON-LD priceRange now $480-$1,440.
+
+## 2026-11-30 (testing)
+
+- Cal.com hours: weekdays noon to 8pm, weekends 1 to 8pm Central; major holidays blocked through 2027. Site call-hours line updated on Home, Lessons and Weddings.
+- New Cal.com event: 1-Hour Lesson (`nolanwaynedance/lesson`), $120 paid at the lesson.
+- Contact sections on Home, Lessons and Weddings: "Free Consult" and "Book a Lesson" buttons side by side. "Call" is now "consult" across the site.
+- New `/book` page: the link to share for booking. Its own link preview (`og-book.jpg`, "Book a Time", built by `make_og_image.py`) replaces Cal.com's "Meet Nolan Wayne" card. Two buttons open the consult or lesson scheduler.
+
 ## 2026-11-03 (testing)
 
 - Home: the original hero banner is back (full-bleed portrait, serif "Learn to Dance", the two buttons, free-call line), with the new sections below it.

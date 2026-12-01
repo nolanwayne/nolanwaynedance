@@ -1,4 +1,5 @@
-"""Builds og-image.jpg (1200x630), the link-preview image for every page.
+"""Builds og-image.jpg (1200x630), the link-preview image for every page,
+and og-book.jpg, the preview for /book (the link to share for booking).
 
 Same look as the home hero: the country shoot portrait, black type on the
 bright window light, "Dance" in brass. Run from the repo root:
@@ -34,34 +35,38 @@ def tracked(draw, x, y, text, fnt, fill, tracking):
         x += draw.textlength(ch, font=fnt) + tracking
 
 
-# Photo at full width, cropped to hat, face and shoulders
-photo = ImageOps.exif_transpose(Image.open(SRC)).convert("RGB")
-photo = photo.resize((W, round(photo.height * W / photo.width)), Image.LANCZOS)
-card = photo.crop((0, 150, W, 150 + H)).convert("RGBA")
+def card(lines, out):
+    # Photo at full width, cropped to hat, face and shoulders
+    photo = ImageOps.exif_transpose(Image.open(SRC)).convert("RGB")
+    photo = photo.resize((W, round(photo.height * W / photo.width)), Image.LANCZOS)
+    img = photo.crop((0, 150, W, 150 + H)).convert("RGBA")
 
-# Bone wash on the left so the type sits clean over the window bars
-wash = Image.new("RGBA", (W, H))
-wd = ImageDraw.Draw(wash)
-for x in range(W):
-    t = x / W
-    if t < 0.19:
-        a = 0.93 - (0.93 - 0.72) * (t / 0.19)
-    elif t < 0.36:
-        a = 0.72 * (1 - (t - 0.19) / 0.17)
-    else:
-        a = 0
-    wd.line([(x, 0), (x, H)], fill=BONE + (round(a * 255),))
-card = Image.alpha_composite(card, wash).convert("RGB")
+    # Bone wash on the left so the type sits clean over the window bars
+    wash = Image.new("RGBA", (W, H))
+    wd = ImageDraw.Draw(wash)
+    for x in range(W):
+        t = x / W
+        if t < 0.19:
+            a = 0.93 - (0.93 - 0.72) * (t / 0.19)
+        elif t < 0.36:
+            a = 0.72 * (1 - (t - 0.19) / 0.17)
+        else:
+            a = 0
+        wd.line([(x, 0), (x, H)], fill=BONE + (round(a * 255),))
+    img = Image.alpha_composite(img, wash).convert("RGB")
 
-d = ImageDraw.Draw(card)
-x = 72
-tracked(d, x, 92, "AUSTIN, TEXAS", mont(17), NOIR, 5)
-head = fraunces(86)
-d.text((x - 4, 128), "Nolan", font=head, fill=NOIR)
-d.text((x - 4, 210), "Wayne", font=head, fill=NOIR)
-d.text((x - 4, 292), "Dance", font=head, fill=BRASS_DEEP)
-d.line([(x, 452), (x + 44, 452)], fill=BRASS_DEEP, width=2)
-tracked(d, x, 474, "NOLANWAYNEDANCE.COM", mont(15), NOIR, 3)
+    d = ImageDraw.Draw(img)
+    x = 72
+    tracked(d, x, 92, "AUSTIN, TEXAS", mont(17), NOIR, 5)
+    head = fraunces(86)
+    for i, (text, color) in enumerate(lines):
+        d.text((x - 4, 128 + 82 * i), text, font=head, fill=color)
+    d.line([(x, 452), (x + 44, 452)], fill=BRASS_DEEP, width=2)
+    tracked(d, x, 474, "NOLANWAYNEDANCE.COM", mont(15), NOIR, 3)
 
-card.save(OUT, quality=86, optimize=True, progressive=True)
-print("wrote", OUT, card.size)
+    img.save(out, quality=86, optimize=True, progressive=True)
+    print("wrote", out, img.size)
+
+
+card([("Nolan", NOIR), ("Wayne", NOIR), ("Dance", BRASS_DEEP)], OUT)
+card([("Book a", NOIR), ("Time", BRASS_DEEP)], "og-book.jpg")
