@@ -2,39 +2,47 @@
 
 All notable changes to the Nolan Wayne Dance website (formerly Dance by Nolan, originally First Dance by Nolan).
 
-## 2026-12-01 (testing)
+## 2026-12-01: live release (testing merged to main)
 
-- Lessons merged into Home. Home order: Reviews, Meet Nolan, Styles I teach, How it works, Pricing, Featured, Competition, Planning a wedding?, Questions, Book a free consult, Send a message, Instagram.
-- Home Reviews: picks are Linda, Kevin Boyd, Michelle Tran, Nina & Pete; the other twelve (Lessons reviews plus Allison & Ben and Kayla & Drew) under "More reviews". The "Took a lesson with me?" form moved to Home.
-- Home Pricing: $120 / hour with "Every lesson is a full hour. Studio lessons often run 45 minutes." "Where" and the FAQ no longer mention partner studios: in-home, a location Nolan chooses in Austin, or virtual.
-- Home title, meta and JSON-LD now target dance lessons in Austin as well as weddings; FAQPage JSON-LD added for the lesson Questions.
-- `/lessons` and `/lessons.html` redirect permanently to `/` (vercel.json). `lessons.html` is now a noindex redirect stub for GitHub Pages. Removed from the sitemap.
-- Nav on Home and Weddings is Weddings and Book. Footer "Lessons" links to `/#lessons`. 404 buttons: Home, Weddings, Book.
-- Removed per the no-eyebrow, no-subtext rule: the Featured kicker, the Competition subtitle, the Book and Send a message ledes, and the Home footer tagline.
-- Weddings: 12-lesson package is $1,320 (was $1,440).
-- Weddings: packages as a quiet list with a line each (8 marked Most Popular); "The consultation is free." removed; Where and add-on wording updated; "Trying to find a song?"; four FAQ answers rewritten by Nolan plus "Do I need special shoes?"; heading "Book your consultation today". Footer link "Find a song".
-- Footer on Home and Weddings: Lessons, Weddings and Book columns linking to each section. Contact lines "Based in Austin, Texas..." and "Typical times:..."; wedding link text "Check out our wedding page for more information."; no 24-hour reply promise.
-- FAQ on Home and Weddings: heading "Frequently asked questions"; questions start collapsed and open on click (one column, gold arrow turns down when open).
-- Home Questions replaced with Nolan's nine Q&As (page and FAQ JSON-LD); bio comma fix. Cal.com 1-Hour Lesson now requires a phone number.
-- Home "Meet Nolan" bio replaced with Nolan's new text (UT Austin Ballroom captain, Masters-qualified UCWDC, Advanced WCS).
-- Review forms: the consent checkbox is replaced by a notice above Send ("By submitting, you are giving permission to use your review, first name and city on our website, social media and advertising."); each submission records the consent.
-- Header stays hidden while scrolling down, including when the scroll slows or stops; it comes back only on scroll up or near the top.
-- Home: Styles descriptions in Nolan's words with UCWDC and WSDC logos (assets/logos), level tags removed. How it works: Contact or Book a Lesson, Choose a location, Learn, Pay (after the lesson). Pricing is a quiet two-line list with a one-line Where. "Competitions" with placement, event, partner captions; Results list removed.
-- Nav "Book" opens a chooser first (free 15-min consult or 1-hour lesson), then the matching scheduler. Home hero buttons are pills with arrows (gold fill and outline), color swap on hover kept.
-- Nav on Home and Weddings: Home, Weddings, Book, Contact. Home reviews are lessons only (wedding reviews live on Weddings). Lesson locations read "Flexible studio locations across Austin" on Home and Weddings.
-- Removed dead CSS (`.quote` pull quotes, `.words-cols`, `.kicker`, media-hero kicker and lede) and the Lessons branch of the booking interest in main.js.
+Everything below is live on nolanwaynedance.com as of this release. Earlier entries tagged
+"(testing)" since 2026-11-02 shipped with it. Final state, by area:
 
-- Home reordered: Reviews, Meet Nolan, Featured, Competition, Lessons or a wedding?, Book a free consult, Send a message, Instagram. No section numerals on Home; the gold line still runs.
-- Reviews: four picks in a 2x2 with five small gold stars each (Allison & Ben, Linda, Kayla & Drew, Michelle Tran).
-- Featured: Dancing with the Stars Austin plus the As Featured In names.
-- Competition section (videos, photos, results) moved from Lessons to Home. Lessons sections renumbered 1-6.
-- Booking and the contact form are now separate sections. Instagram is a plain link to @n.wayne_; the Behold feed widget and its script are removed.
-- Weddings: packages of 4, 8 and 12 lessons ($480, $960, $1,440 at $120 a lesson) replace the hourly rate, with the line "Every lesson is a full hour. Studio lessons often run 45 minutes." Add-ons quoted separately: wedding photography or videography, photo editing, music editing. "Where" no longer lists a studio. FAQ "How many lessons" now recommends 8 to 12.
-- Weddings: "Possible first dances" Spotify playlist (Wedding Songs 2026) before Questions. Consult booking form has an optional "Package you're considering" question; the planner fills it.
-- Weddings: sections reordered (How it works, Packages, When's the wedding?, Photos, Reviews, Questions, Book). No section numerals, eyebrows or subtitles (hero note and footer tagline removed too); the gold line still runs.
-- Weddings reviews in the Home style: four picks in a 2x2 with gold stars, the other ten under "More reviews" in the same style.
-- Weddings: How it works uses Nolan's steps (Consult, Pick a package, Lessons, Dance). The planner takes a package and shows the lessons per week needed: green for 1 a week or less, brass up to 2, copper above 2, plus a nudge to the next package when it fits at 2 a week. The planner button passes the wedding date and package to the consult scheduler and the contact form.
-- Weddings FAQ "How many lessons do we need?" rewritten for packages (page and JSON-LD). JSON-LD priceRange now $480-$1,440.
+### Site structure
+- Lessons merged into Home. `/lessons` and `/lessons.html` redirect permanently to `/` (vercel.json); `lessons.html` is a noindex redirect stub for GitHub Pages. Removed from the sitemap.
+- Nav on Home and Weddings: Home, Weddings, Book, Contact. "Book" opens a chooser (free 15-min consult or 1-hour lesson), then that scheduler. "Contact" jumps to the message form.
+- Header hides on scroll down and returns only on scroll up or near the top.
+- Footer on both pages: Lessons (About, Styles, Pricing, Competitions, FAQ), Weddings (Packages, Planner, Find a song, FAQ), Book (Free 15-min consult, 1-hour lesson, Send a message, Instagram).
+- No section numerals anywhere; the gold line still runs. Eyebrows and subtext removed except the hero "Austin, Texas" and the Featured kicker "Center for Child Protection gala".
+- New `/book` page to share for booking, with its own link preview (`og-book.jpg`, "Book a Time") in place of Cal.com's "Meet Nolan Wayne" card.
+
+### Home
+- Order: hero, Reviews, Meet Nolan, Styles I teach, How it works, Pricing, Featured, Competitions, Planning a wedding?, Frequently asked questions, Book a free consult, Send a message, Instagram (live Behold feed).
+- Hero buttons are pills with arrows (gold fill and outline), hover color swap kept.
+- Reviews: four starred picks (Linda, Kevin Boyd, Michelle Tran, Nina & Pete), the rest under "More reviews". Lessons reviews only.
+- Meet Nolan: Nolan's new bio (UT Austin Ballroom captain, Masters-qualified UCWDC, Advanced WCS, DWTS Austin).
+- Styles I teach: Nolan's descriptions, UCWDC and WSDC logos (`assets/logos`), level tags removed.
+- How it works: Contact or Book a Lesson, Choose a location, Learn, Pay (after the lesson; cash, Apple Cash, Venmo, Zelle).
+- Pricing: quiet list (Private lesson, 1 hour, $120; Consult, 15 minutes, Free), the full-hour line, "Where: Various studio locations, in-home, or virtual."
+- Competitions: captions read placement and category, event and place, partner. Results list removed. UCWDC Worlds caption: "1st Place, Open Novice Female Pro-Am".
+- Planning a wedding?: one link, "Check out our wedding page for more information."
+- FAQ: Nolan's nine Q&As, collapsed until clicked (page and FAQPage JSON-LD).
+- Title, meta and JSON-LD target dance lessons in Austin as well as weddings.
+
+### Weddings
+- Packages: 4 lessons $480, 8 lessons $960 (Most Popular), 12 lessons $1,320, each with Nolan's one-line description. "Every lesson is a full hour. Studio lessons often run 45 minutes." JSON-LD priceRange $480-$1,320.
+- Where: In-home, Studio (flexible studio locations across Austin), Virtual. Available add-ons, each quoted separately: Wedding Photography / Videography, Photo Editing, Music Editing.
+- How it works: Consult, Pick a package, Lessons, Dance.
+- Planner: wedding date plus package; shows lessons per week (green 1 or less, gold up to 2, copper above), nudges to the next package when it fits at 2 a week, and passes date and package to the consult booking.
+- Photos (renamed), condensed starred reviews, "Trying to find a song?" Spotify playlist, collapsible FAQ with Nolan's answers and "Do I need special shoes?", "Book your consultation today".
+
+### Booking (Cal.com, account nolanwaynedance)
+- Hours: weekdays noon to 8pm, weekends 1 to 8pm Central; major holidays blocked through 2027.
+- Events: Free 15-Min Consult (optional "Package you're considering" question) and 1-Hour Lesson (60 min, 15-min buffer, 12-hour notice, phone number required).
+- "Call" is "consult" across the site. Book a Lesson button next to Free Consult on both pages.
+
+### Copy and forms
+- Contact lines: "Based in Austin, Texas. Virtual lessons anywhere." and "Typical times: ... I'll reply as soon as I can." No 24-hour promise anywhere, including the form confirmation.
+- Review forms: consent notice above Send replaces the checkbox, and each submission records it.
 
 ## 2026-11-30 (testing)
 
