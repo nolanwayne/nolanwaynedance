@@ -196,7 +196,8 @@
                             </select>
                         </div>
                         <div class="field"><label for="t-message">How it went</label><textarea id="t-message" name="message" required placeholder="What was the lesson like?"></textarea></div>
-                        <div class="field"><label class="check"><input type="checkbox" name="consent" value="Yes, okay to post on the site"> You can post this on the website (first name and city only).</label></div>
+                        <input type="hidden" name="consent" value="Agreed by submitting: review, first name and city may be used on the website, social media and advertising">
+                        <p class="form-note">By submitting, you are giving permission to use your review, first name and city on our website, social media and advertising.</p>
                         <button type="submit" class="btn btn-line">Send <span class="arrow" aria-hidden="true">&rarr;</span></button>
                         <div class="form-result" role="status" aria-live="polite" hidden></div>
                     </form>
