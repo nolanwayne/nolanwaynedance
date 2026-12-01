@@ -11,6 +11,10 @@ All notable changes to the Nolan Wayne Dance website (formerly Dance by Nolan, o
 - `/lessons` and `/lessons.html` redirect permanently to `/` (vercel.json). `lessons.html` is now a noindex redirect stub for GitHub Pages. Removed from the sitemap.
 - Nav on Home and Weddings is Weddings and Book. Footer "Lessons" links to `/#lessons`. 404 buttons: Home, Weddings, Book.
 - Removed per the no-eyebrow, no-subtext rule: the Featured kicker, the Competition subtitle, the Book and Send a message ledes, and the Home footer tagline.
+- Footer on Home and Weddings: Lessons, Weddings and Book columns linking to each section. Contact lines "Based in Austin, Texas..." and "Typical times:..."; wedding link text "Check out our wedding page for more information."; no 24-hour reply promise.
+- FAQ on Home and Weddings: heading "Frequently asked questions"; questions start collapsed and open on click (one column, gold arrow turns down when open).
+- Home Questions replaced with Nolan's nine Q&As (page and FAQ JSON-LD); bio comma fix. Cal.com 1-Hour Lesson now requires a phone number.
+- Home "Meet Nolan" bio replaced with Nolan's new text (UT Austin Ballroom captain, Masters-qualified UCWDC, Advanced WCS).
 - Review forms: the consent checkbox is replaced by a notice above Send ("By submitting, you are giving permission to use your review, first name and city on our website, social media and advertising."); each submission records the consent.
 - Header stays hidden while scrolling down, including when the scroll slows or stops; it comes back only on scroll up or near the top.
 - Home: Styles descriptions in Nolan's words with UCWDC and WSDC logos (assets/logos), level tags removed. How it works: Contact or Book a Lesson, Choose a location, Learn, Pay (after the lesson). Pricing is a quiet two-line list with a one-line Where. "Competitions" with placement, event, partner captions; Results list removed.

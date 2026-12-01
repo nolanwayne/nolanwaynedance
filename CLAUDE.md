@@ -14,8 +14,9 @@ Nolan Wayne. The site is also the portfolio piece for Nolan's dev business, **Wa
   address is set in Web3Forms via `access_key`).
 - Bio facts (Nolan's wording, Home page "Meet Nolan"): 16+ years dancing; Ballroom
   (International and American), Country, West Coast Swing; musical theatre as a kid;
-  Ballroom in college; Master-qualified on the UCWDC circuit; currently competing in WCS;
-  DWTS Austin raises close to $3 million each year.
+  captain of the UT Austin Ballroom team in college; Masters-qualified on the UCWDC circuit
+  (highest achievable level); competes at the Advanced level in WCS (WSDC Advanced);
+  DWTS Austin raises close to $3 million each year. The bio text is Nolan's (2026-12-01); keep it verbatim.
 - Results: 1st place Advanced Two-Step Jack & Jill (with Em Andrews, @emyandrews) and
   Strictly (with Kristina "Zaza" Casazza, @littlekzaza), Ask Me To Dance Wild West
   Competition, Cedar Park TX, 2026-06-12. Country Swing Finals at Forever Country (Dallas).

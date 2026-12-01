@@ -237,9 +237,16 @@ figcaption a { color: var(--accent); }
 
 /* ---------- Questions ---------- */
 .qa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 5rem); }
-.qa div { padding: 1.6rem 0; border-top: 1px solid var(--rule-strong); }
-.qa dt { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: 1.55rem; line-height: 1.02; margin-bottom: 0.7rem; }
-.qa dd { color: var(--ink-2); }
+.qa { display: block; max-width: 56rem; }
+.qa details:last-child { border-bottom: 1px solid var(--rule-strong); }
+.qa details { border-top: 1px solid var(--rule-strong); }
+.qa summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; padding: 1.5rem 0; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa .q { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: 1.55rem; line-height: 1.02; transition: color 0.3s var(--ease); }
+.qa summary:hover .q, .qa summary:focus-visible .q { color: var(--accent); }
+.qa summary .arrow { color: var(--accent); margin-top: 0.2rem; transition: transform 0.3s var(--ease); }
+.qa details[open] summary .arrow { transform: rotate(90deg); }
+.qa details p { color: var(--ink-2); padding-bottom: 1.6rem; margin-top: -0.6rem; }
 
 /* ---------- Rate ---------- */
 .rate { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
@@ -332,7 +339,7 @@ figcaption a { color: var(--accent); }
 
 /* ---------- Footer ---------- */
 .foot { border-top: 1.5px solid var(--ink); padding: 3rem 0 2.5rem; position: relative; z-index: 1; background: var(--paper); }
-.foot-in { display: grid; grid-template-columns: minmax(0, 5fr) repeat(2, minmax(0, 3fr)); gap: 2rem; }
+.foot-in { display: grid; grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 2.5fr)); gap: 2rem; }
 .foot .wordmark { font-size: 2rem; }
 .foot p { color: var(--ink-2); font-size: 0.9rem; margin-top: 0.75rem; max-width: 22rem; }
 .foot ul { list-style: none; }
