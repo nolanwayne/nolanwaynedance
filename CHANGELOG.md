@@ -2,6 +2,107 @@
 
 All notable changes to the Nolan Wayne Dance website (formerly Dance by Nolan, originally First Dance by Nolan).
 
+## 2026-12-01 (testing)
+
+- Lessons merged into Home. Home order: Reviews, Meet Nolan, Styles I teach, How it works, Pricing, Featured, Competition, Planning a wedding?, Questions, Book a free consult, Send a message, Instagram.
+- Home Reviews: picks are Linda, Kevin Boyd, Michelle Tran, Nina & Pete; the other twelve (Lessons reviews plus Allison & Ben and Kayla & Drew) under "More reviews". The "Took a lesson with me?" form moved to Home.
+- Home Pricing: $120 / hour with "Every lesson is a full hour. Studio lessons often run 45 minutes." "Where" and the FAQ no longer mention partner studios: in-home, a location Nolan chooses in Austin, or virtual.
+- Home title, meta and JSON-LD now target dance lessons in Austin as well as weddings; FAQPage JSON-LD added for the lesson Questions.
+- `/lessons` and `/lessons.html` redirect permanently to `/` (vercel.json). `lessons.html` is now a noindex redirect stub for GitHub Pages. Removed from the sitemap.
+- Nav on Home and Weddings is Weddings and Book. Footer "Lessons" links to `/#lessons`. 404 buttons: Home, Weddings, Book.
+- Removed per the no-eyebrow, no-subtext rule: the Featured kicker, the Competition subtitle, the Book and Send a message ledes, and the Home footer tagline.
+- Weddings: 12-lesson package is $1,320 (was $1,440).
+- Weddings: packages as a quiet list with a line each (8 marked Most Popular); "The consultation is free." removed; Where and add-on wording updated; "Trying to find a song?"; four FAQ answers rewritten by Nolan plus "Do I need special shoes?"; heading "Book your consultation today". Footer link "Find a song".
+- Footer on Home and Weddings: Lessons, Weddings and Book columns linking to each section. Contact lines "Based in Austin, Texas..." and "Typical times:..."; wedding link text "Check out our wedding page for more information."; no 24-hour reply promise.
+- FAQ on Home and Weddings: heading "Frequently asked questions"; questions start collapsed and open on click (one column, gold arrow turns down when open).
+- Home Questions replaced with Nolan's nine Q&As (page and FAQ JSON-LD); bio comma fix. Cal.com 1-Hour Lesson now requires a phone number.
+- Home "Meet Nolan" bio replaced with Nolan's new text (UT Austin Ballroom captain, Masters-qualified UCWDC, Advanced WCS).
+- Review forms: the consent checkbox is replaced by a notice above Send ("By submitting, you are giving permission to use your review, first name and city on our website, social media and advertising."); each submission records the consent.
+- Header stays hidden while scrolling down, including when the scroll slows or stops; it comes back only on scroll up or near the top.
+- Home: Styles descriptions in Nolan's words with UCWDC and WSDC logos (assets/logos), level tags removed. How it works: Contact or Book a Lesson, Choose a location, Learn, Pay (after the lesson). Pricing is a quiet two-line list with a one-line Where. "Competitions" with placement, event, partner captions; Results list removed.
+- Nav "Book" opens a chooser first (free 15-min consult or 1-hour lesson), then the matching scheduler. Home hero buttons are pills with arrows (gold fill and outline), color swap on hover kept.
+- Nav on Home and Weddings: Home, Weddings, Book, Contact. Home reviews are lessons only (wedding reviews live on Weddings). Lesson locations read "Flexible studio locations across Austin" on Home and Weddings.
+- Removed dead CSS (`.quote` pull quotes, `.words-cols`, `.kicker`, media-hero kicker and lede) and the Lessons branch of the booking interest in main.js.
+
+- Home reordered: Reviews, Meet Nolan, Featured, Competition, Lessons or a wedding?, Book a free consult, Send a message, Instagram. No section numerals on Home; the gold line still runs.
+- Reviews: four picks in a 2x2 with five small gold stars each (Allison & Ben, Linda, Kayla & Drew, Michelle Tran).
+- Featured: Dancing with the Stars Austin plus the As Featured In names.
+- Competition section (videos, photos, results) moved from Lessons to Home. Lessons sections renumbered 1-6.
+- Booking and the contact form are now separate sections. Instagram is a plain link to @n.wayne_; the Behold feed widget and its script are removed.
+- Weddings: packages of 4, 8 and 12 lessons ($480, $960, $1,440 at $120 a lesson) replace the hourly rate, with the line "Every lesson is a full hour. Studio lessons often run 45 minutes." Add-ons quoted separately: wedding photography or videography, photo editing, music editing. "Where" no longer lists a studio. FAQ "How many lessons" now recommends 8 to 12.
+- Weddings: "Possible first dances" Spotify playlist (Wedding Songs 2026) before Questions. Consult booking form has an optional "Package you're considering" question; the planner fills it.
+- Weddings: sections reordered (How it works, Packages, When's the wedding?, Photos, Reviews, Questions, Book). No section numerals, eyebrows or subtitles (hero note and footer tagline removed too); the gold line still runs.
+- Weddings reviews in the Home style: four picks in a 2x2 with gold stars, the other ten under "More reviews" in the same style.
+- Weddings: How it works uses Nolan's steps (Consult, Pick a package, Lessons, Dance). The planner takes a package and shows the lessons per week needed: green for 1 a week or less, brass up to 2, copper above 2, plus a nudge to the next package when it fits at 2 a week. The planner button passes the wedding date and package to the consult scheduler and the contact form.
+- Weddings FAQ "How many lessons do we need?" rewritten for packages (page and JSON-LD). JSON-LD priceRange now $480-$1,440.
+
+## 2026-11-30 (testing)
+
+- Cal.com hours: weekdays noon to 8pm, weekends 1 to 8pm Central; major holidays blocked through 2027. Site call-hours line updated on Home, Lessons and Weddings.
+- New Cal.com event: 1-Hour Lesson (`nolanwaynedance/lesson`), $120 paid at the lesson.
+- Contact sections on Home, Lessons and Weddings: "Free Consult" and "Book a Lesson" buttons side by side. "Call" is now "consult" across the site.
+- New `/book` page: the link to share for booking. Its own link preview (`og-book.jpg`, "Book a Time", built by `make_og_image.py`) replaces Cal.com's "Meet Nolan Wayne" card. Two buttons open the consult or lesson scheduler.
+
+## 2026-11-03 (testing)
+
+- Home: the original hero banner is back (full-bleed portrait, serif "Learn to Dance", the two buttons, free-call line), with the new sections below it.
+
+- Cal.com sample event types deleted; only `consult` remains.
+- Promo cards regenerated with "Book a FREE 15-Min Call"; captions and the Marketplace listing now offer the free call.
+- Lessons hero now plays a 14-second, 1.4 MB loop (`assets/countryswing-hero.mp4`) instead of the full 15 MB video; the full video still plays in the Competition section on demand.
+
+## 2026-11-02 (testing): booking
+
+- Book buttons open a Cal.com scheduler for a free 15-min consult call (phone). Offer copy across the site changed from "intro lesson" / "mini lesson" to the call. Contact forms are now plain "Send Message". How It Works numbered 1-4. Photos fade to color when scrolled into view.
+
+## 2026-11-02 (testing): meshed build
+
+The redesign's structure (line of dance, counts, pull quotes, program lists, unframed footage, plain headings) with the original's noir and gold, Nolan's portrait hero with the drift and fade, and grayscale-to-color photos. Dark is the default again.
+
+## 2026-11-02 (testing): full redesign, then reverted
+
+Nolan preferred the original gold look. Site files restored to the pre-redesign build; the redesign is kept on branch `redesign-line-of-dance` for reference.
+
+
+Rebuilt the presentation from scratch so it reads as designed for this business, not as a template.
+- **Concept: the line of dance.** One red line travels the page like couples traveling the floor, running down the margin beside each section and crossing between sections. It draws as you scroll (`main.js`), with a marker at each section.
+- **Each section is a count** (big red numeral). "How it works" is a count-in: 5, 6, 7, 8.
+- **Type:** Big Shoulders Display (dance-hall signage, competition bibs), Familjen Grotesk, Newsreader italic for reviews. Fraunces/Montserrat removed from the web build (TTFs kept for the image scripts).
+- **Color:** warm paper, ink, one lacquer red. Follows the visitor's light/dark setting; the toggle still overrides.
+- **Components replaced:** card grids, star ratings, + accordions, icon trios, "starting at" boxes and device-frame video mockups are gone. Reviews are pull quotes; FAQs are an open two-column list; pricing is one line plus heat-sheet lists with dotted leaders; footage runs unframed.
+- **Removed:** GSAP, Lenis smooth scroll, button sheen/lean, word-by-word headline reveals, cursor spotlight, price count-up.
+- Home hero is now the competition dip photo; Home gains an "On the record" results list.
+- Wedding FAQ answers on lesson count, booking lead time and parent dances, and Lessons FAQ answers on partners, lesson count and location, rewritten in Nolan's voice. Testimonials unchanged, verbatim.
+
+## 2026-11-02 (on the `testing` branch, not live yet)
+
+### Offer and copy
+- **Free first step is now the main call to action.** Lessons and Home lead with a free 15-min intro lesson (or a quick call); Weddings lead with a free 15-min consultation (a call, or a mini lesson). Hero buttons, pricing boxes, contact intros, form options, success messages and Web3Forms subject lines all follow the split, so inquiries arrive tagged by page and by choice.
+- **Pricing** shown as $120 / hr (was $90 / 45 min); schema `priceRange` is now "$120".
+- Lessons: competition partner credits with Instagram links, video labels "Finals" and "Worlds", section intro "The same social dances I teach, taken to a competitive level."
+- Home bio paragraph reworded; bio says "each year".
+- Form error message no longer shows a personal email; it points to Instagram instead.
+
+- Meet Nolan now lives on Home only; Lessons lost its "No experience needed" eyebrow; forms no longer ask lesson-or-call.
+- Clean URLs on Vercel: `/lessons`, `/weddings` (renamed from wedding-services). Old `.html` and `/wedding-services` addresses redirect permanently.
+- Grammar pass on FAQs, pricing and contact copy; Weddings share description drops "unforgettable" and "tailored". Marketplace and caption docs now quote $120 / hr.
+- Site videos were never committed (the `*.MP4` ignore rule also matched `.mp4` on macOS), so they 404 on the GitHub Pages site; now committed.
+
+### Premium polish
+- Page-to-page transitions (View Transitions API; browsers without it just navigate).
+- Buttons: brass sheen on hover and a few pixels of lean toward the cursor (desktop only).
+- Section headlines rise word by word; photos open like a curtain on first view; the price counts up once.
+- Cards carry a soft brass light that follows the cursor (desktop only).
+- Autoplaying hero videos pause while off screen.
+- **First dance planner** on Weddings: pick a date, see consultation / first lesson / final run-through dates; the date carries into the contact form.
+- "Site by Wayne Studios" footer credit, a console note for developers, and a Konami-code easter egg (the logo two-steps).
+- Everything respects reduced-motion settings and is enhancement only.
+
+### Hosting: moving to Vercel
+- `vercel.json`: security headers (HSTS, nosniff, frame, referrer, permissions), long cache on fonts, week cache on assets, and `noindex` on test.nolanwaynedance.com.
+- `.vercelignore` keeps internal files (notes, changelog, scripts) off the public site. GitHub Pages had been serving them, e.g. /CLAUDE.html.
+- The `testing` branch deploys to test.nolanwaynedance.com; `main` will be production once the live domain moves over.
+
 ## 2026-09-28
 
 - **Wedding hero gained a supporting line:** "Want custom choreography, or just to feel comfortable on the floor? Start here." It speaks to both kinds of couple (the ones who want a routine and the ones who just don't want to feel awkward) without the stock "special day". Eyebrow moved to "For your wedding day" so it stops repeating "custom choreography".
