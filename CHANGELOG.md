@@ -11,6 +11,8 @@ All notable changes to the Nolan Wayne Dance website (formerly Dance by Nolan, o
 - `/lessons` and `/lessons.html` redirect permanently to `/` (vercel.json). `lessons.html` is now a noindex redirect stub for GitHub Pages. Removed from the sitemap.
 - Nav on Home and Weddings is Weddings and Book. Footer "Lessons" links to `/#lessons`. 404 buttons: Home, Weddings, Book.
 - Removed per the no-eyebrow, no-subtext rule: the Featured kicker, the Competition subtitle, the Book and Send a message ledes, and the Home footer tagline.
+- Home: Styles descriptions in Nolan's words with UCWDC and WSDC logos (assets/logos), level tags removed. How it works: Contact or Book a Lesson, Choose a location, Learn, Pay (after the lesson). Pricing is a quiet two-line list with a one-line Where. "Competitions" with placement, event, partner captions; Results list removed.
+- Nav "Book" opens a chooser first (free 15-min consult or 1-hour lesson), then the matching scheduler. Home hero buttons are pills with arrows (gold fill and outline), color swap on hover kept.
 - Nav on Home and Weddings: Home, Weddings, Book, Contact. Home reviews are lessons only (wedding reviews live on Weddings). Lesson locations read "Flexible studio locations across Austin" on Home and Weddings.
 - Removed dead CSS (`.quote` pull quotes, `.words-cols`, `.kicker`, media-hero kicker and lede) and the Lessons branch of the booking interest in main.js.
 

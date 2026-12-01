@@ -583,3 +583,42 @@ figcaption a { color: var(--accent); }
 .playlist { max-width: 760px; margin-left: auto; }
 .playlist iframe { display: block; border: 0; border-radius: 12px; }
 @media (max-width: 760px) { .playlist { margin-left: 0; } }
+
+/* Book chooser: the nav Book link asks consult or lesson first */
+.book-chooser { width: min(30rem, calc(100vw - 2rem)); margin: auto; padding: 2.25rem 2rem 2rem; border: 1px solid var(--rule-strong); border-radius: 0; background: var(--paper); color: var(--ink); }
+.book-chooser::backdrop { background: rgba(0, 0, 0, 0.6); }
+.book-chooser h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(2.2rem, 7vw, 3rem); line-height: 0.9; margin-bottom: 1.5rem; }
+.book-chooser .sheet li { padding: 0; }
+.book-chooser .sheet a { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: baseline; padding: 1.1rem 0; color: inherit; text-decoration: none; font-weight: 600; font-size: 1.1rem; }
+.book-chooser .sheet a:hover .s-main, .book-chooser .sheet a:focus-visible .s-main { color: var(--accent); }
+.book-chooser .s-side { color: var(--accent); }
+.bc-close { position: absolute; top: 1rem; right: 1.25rem; background: none; border: 0; color: var(--ink-2); font: 600 0.85rem var(--text); cursor: pointer; }
+.bc-close:hover { color: var(--ink); }
+
+/* Hero buttons as pills: clearly tappable, color swap on hover */
+.nh-actions { align-items: flex-start; }
+.nh-btn { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; font-weight: 600; letter-spacing: 0; text-transform: none; padding: 0.95rem 1.6rem; border-radius: 999px; background: #8a6a3c; border-color: #8a6a3c; color: #f7f4ee; }
+.nh-btn:hover { background: transparent; color: #8a6a3c; border-color: #8a6a3c; }
+.nh-btn-outline { background: transparent; color: #0b0b0b; border: 1.5px solid #0b0b0b; }
+.nh-btn-outline:hover { background: #0b0b0b; color: #f7f4ee; border-color: #0b0b0b; }
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+    .nh-btn { background: #c9a871; border-color: #c9a871; color: #0b0b0b; }
+    .nh-btn:hover { background: transparent; color: #c9a871; border-color: #c9a871; }
+    .nh-btn-outline { background: transparent; color: #f7f4ee; border-color: rgba(247, 244, 238, 0.7); }
+    .nh-btn-outline:hover { background: #f7f4ee; color: #0b0b0b; border-color: #f7f4ee; }
+}
+.nh-btn .arrow { font-family: var(--text); font-size: 1.15em; }
+
+/* Home: org logos on Styles, quiet pricing, linked step titles */
+.style-row { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 9.5rem; }
+.style-row .org { justify-self: end; align-self: center; display: block; opacity: 0.8; transition: opacity 0.3s var(--ease); }
+.style-row .org:hover { opacity: 1; }
+.style-row .org img { display: block; height: 3.4rem; width: auto; max-width: none; filter: brightness(0) invert(1); }
+:root[data-theme="light"] .style-row .org img { filter: brightness(0); }
+.rate-lite { max-width: 36rem; }
+.rate-lite .sheet .s-main { font-weight: 600; }
+.rate-lite .sheet .s-side { color: var(--ink); font-weight: 600; font-size: 1.05rem; }
+.rate-lite .where-line { margin: 0.5rem 0 1.75rem; color: var(--ink-2); }
+.countin h3 a { color: inherit; text-decoration: none; border-bottom: 2px solid var(--accent); }
+.countin h3 a:hover { color: var(--accent); }
+@media (max-width: 960px) { .style-row { grid-template-columns: 1fr; } .style-row .org { justify-self: start; } }

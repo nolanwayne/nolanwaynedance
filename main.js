@@ -392,14 +392,51 @@
         later(loadCal);
         const path = location.pathname;
         const interest = /wedding/.test(path) ? 'Wedding first dance' : '';
-        bookBtns.forEach((el) => el.addEventListener('click', (e) => {
-            if (!window.Cal || !window.Cal.ns || !window.Cal.ns.consult) return;
+        const openCal = (el, e) => {
+            if (!window.Cal || !window.Cal.ns || !window.Cal.ns.consult) return false;
             e.preventDefault();
             const config = { layout: 'month_view', theme: isDark() ? 'dark' : 'light' };
             if (interest) config.interest = interest;
             if (el.dataset.weddingDate) config['wedding-date'] = el.dataset.weddingDate;
             if (el.dataset.package) config.package = el.dataset.package;
             window.Cal.ns.consult('modal', { calLink: CAL_LINKS[el.dataset.book] || CAL_LINKS.consult, config });
+            return true;
+        };
+
+        /* The general Book link (data-book="choose") asks consult or lesson first.
+           Each option is a real cal.com link, so it still works if the embed fails. */
+        let chooser = null;
+        const getChooser = () => {
+            if (chooser) return chooser;
+            chooser = document.createElement('dialog');
+            chooser.className = 'book-chooser';
+            chooser.setAttribute('aria-labelledby', 'bookChooserTitle');
+            chooser.innerHTML =
+                '<button type="button" class="bc-close" aria-label="Close">Close</button>' +
+                '<h2 id="bookChooserTitle">Book a time</h2>' +
+                '<ul class="sheet">' +
+                '<li><a href="https://cal.com/nolanwaynedance/consult" data-book="consult" target="_blank" rel="noopener"><span class="s-main">Free 15-min consult</span><span class="s-side">Free</span></a></li>' +
+                '<li><a href="https://cal.com/nolanwaynedance/lesson" data-book="lesson" target="_blank" rel="noopener"><span class="s-main">1-hour lesson</span><span class="s-side">$120</span></a></li>' +
+                '</ul>';
+            document.body.appendChild(chooser);
+            chooser.querySelector('.bc-close').addEventListener('click', () => chooser.close());
+            chooser.addEventListener('click', (e) => { if (e.target === chooser) chooser.close(); });
+            chooser.querySelectorAll('a[data-book]').forEach((a) => a.addEventListener('click', (e) => {
+                chooser.close();
+                openCal(a, e);
+            }));
+            return chooser;
+        };
+
+        bookBtns.forEach((el) => el.addEventListener('click', (e) => {
+            if (el.dataset.book === 'choose') {
+                const d = getChooser();
+                if (typeof d.showModal !== 'function') return;
+                e.preventDefault();
+                d.showModal();
+                return;
+            }
+            openCal(el, e);
         }));
     }
 
