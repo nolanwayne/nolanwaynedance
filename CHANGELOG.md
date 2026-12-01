@@ -2,6 +2,11 @@
 
 All notable changes to the Nolan Wayne Dance website (formerly Dance by Nolan, originally First Dance by Nolan).
 
+## 2026-12-01 (testing)
+
+- Removed The Knot, WeddingWire and Brides of Austin from "As featured in" (Home strip removed; Weddings hero line now DWTS Austin only).
+
+
 ## 2026-12-01: live release (testing merged to main)
 
 Everything below is live on nolanwaynedance.com as of this release. Earlier entries tagged

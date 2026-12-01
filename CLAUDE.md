@@ -54,6 +54,20 @@ Nolan Wayne. The site is also the portfolio piece for Nolan's dev business, **Wa
   clients), then developer peers. Taste: many small premium touches, not gimmicks (a
   count-along beat widget was rejected as cheap). Booking conversion comes first.
 
+## Goals
+
+- **Get featured by The Knot, WeddingWire and Brides of Austin** (set 2026-12-01). Removed from
+  "As featured in" until each feature is real and linkable. Plan:
+  - The Knot / WeddingWire (one company, managed via WeddingPro): free vendor listings on both;
+    collect direct reviews from past couples (WeddingWire Couples' Choice 2025 bar: 7+ reviews in
+    the year, 4.5+ average; reviews don't transfer between platforms; never several from one
+    couple); ask couples' photographers to submit Real Weddings via Two Bright Lights crediting
+    "First dance choreography: Nolan Wayne Dance"; link features to the listing via ideas@theknot.com.
+  - Brides of Austin (local print, Wedlink Media): couples submit at
+    bridesofaustin.com/wedding-submissions and list Nolan as a vendor; pitch the editor a story
+    (first dances for couples who've never danced, or a real couple).
+  - Status: not started. Update here as listings, reviews and features land.
+
 ## Site and hosting
 
 - Static site, plain HTML/CSS/JS, no build step. Pages: `index.html` (Home, which also carries
@@ -130,8 +144,9 @@ CLAUDE.md. Write to those guidelines from the start. For this site:
   $3M each year, not the TV show). Keep it OFF standalone marketplace cards/graphics: with
   no context a stranger reads it as the TV show and feels misled. On cards, use proof tied
   to the piece instead (e.g. a competition result + event, "16+ years teaching").
-- The "As Featured In" strip (DWTS Austin, The Knot, WeddingWire, Brides of Austin) is
-  confirmed real. Leave it.
+- The Knot, WeddingWire and Brides of Austin were removed 2026-12-01: Nolan wants explicit
+  features from them first. Only DWTS Austin is claimed as a feature. Add an outlet back only once
+  a feature is live and linkable.
 
 ## Leave alone
 
