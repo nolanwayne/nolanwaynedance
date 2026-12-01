@@ -64,7 +64,7 @@ Nolan Wayne. The site is also the portfolio piece for Nolan's dev business, **Wa
 - **Workflow: test before live.** Work on the `testing` branch and push. Vercel (team
   waynestudios, project `nolanwaynedance`) deploys it to **test.nolanwaynedance.com**
   (behind Vercel login, noindex). Merge to `main` only when Nolan approves.
-- **Live** is still GitHub Pages from `main` (repo `NWhitely/nolanwaynedance`, public;
+- **Live** is still GitHub Pages from `main` (repo `nolanwayne/nolanwaynedance` (moved from NWhitely), public;
   `_config.yml` keeps notes and scripts off the site). Planned: move the live domain to
   Vercel, then make the repo private. DNS is at GoDaddy; Nolan adds records.
 - `.gitignore` ignores raw `*.MP4`; web videos in `assets/*.mp4` are explicitly un-ignored.
