@@ -26,10 +26,12 @@
         const y = window.scrollY;
         if (nav && !nav.classList.contains('menu-open')) {
             nav.classList.toggle('is-solid', y > window.innerHeight * 0.6);
-            nav.classList.toggle('is-hidden', y > 300 && y > lastY + 4);
-            if (y < lastY - 4) nav.classList.remove('is-hidden');
+            // Hide on a real scroll down, show only on a real scroll up (or near the top).
+            // Small deltas, like the tail of a momentum scroll, change nothing.
+            if (y <= 300 || y < lastY - 4) nav.classList.remove('is-hidden');
+            else if (y > lastY + 4) nav.classList.add('is-hidden');
         }
-        lastY = y;
+        if (Math.abs(y - lastY) > 4 || y <= 300) lastY = y;
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
