@@ -11,6 +11,8 @@ All notable changes to the Nolan Wayne Dance website (formerly Dance by Nolan, o
 - `/lessons` and `/lessons.html` redirect permanently to `/` (vercel.json). `lessons.html` is now a noindex redirect stub for GitHub Pages. Removed from the sitemap.
 - Nav on Home and Weddings is Weddings and Book. Footer "Lessons" links to `/#lessons`. 404 buttons: Home, Weddings, Book.
 - Removed per the no-eyebrow, no-subtext rule: the Featured kicker, the Competition subtitle, the Book and Send a message ledes, and the Home footer tagline.
+- Weddings: 12-lesson package is $1,320 (was $1,440).
+- Weddings: packages as a quiet list with a line each (8 marked Most Popular); "The consultation is free." removed; Where and add-on wording updated; "Trying to find a song?"; four FAQ answers rewritten by Nolan plus "Do I need special shoes?"; heading "Book your consultation today". Footer link "Find a song".
 - Footer on Home and Weddings: Lessons, Weddings and Book columns linking to each section. Contact lines "Based in Austin, Texas..." and "Typical times:..."; wedding link text "Check out our wedding page for more information."; no 24-hour reply promise.
 - FAQ on Home and Weddings: heading "Frequently asked questions"; questions start collapsed and open on click (one column, gold arrow turns down when open).
 - Home Questions replaced with Nolan's nine Q&As (page and FAQ JSON-LD); bio comma fix. Cal.com 1-Hour Lesson now requires a phone number.

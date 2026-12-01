@@ -632,3 +632,12 @@ figcaption a { color: var(--accent); }
 
 /* Review forms: consent notice above Send */
 .form-note { margin: -0.4rem 0 1.4rem; font-size: 0.82rem; line-height: 1.55; color: var(--ink-2); max-width: 34rem; }
+
+/* Weddings: quiet package list */
+.pk-list { max-width: 36rem; }
+.pk-list li { row-gap: 0.3rem; padding: 1.1rem 0; }
+.pk-list .s-main { font-weight: 600; font-size: 1.1rem; }
+.pk-list .s-side { color: var(--ink); font-weight: 600; font-size: 1.1rem; }
+.pk-list .pk-desc { grid-column: 1 / -1; color: var(--ink-2); font-size: 0.95rem; }
+.pk-tag { font-style: normal; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); white-space: nowrap; order: 1; }
+.pk-list .s-main::after { order: 2; }

@@ -28,7 +28,7 @@ Nolan Wayne. The site is also the portfolio piece for Nolan's dev business, **Wa
   (wedding, partner, nights out, bucket list). Who pays: older adults, wedding couples, casual
   social dancers. Not the competitive WCS crowd; their opinion pays nothing. Jargon like
   "UCWDC" is quiet proof, never the hook.
-- **Rate:** $120 / hr (changed 2026-11-02 from $90 / 45 min).
+- **Rate:** $120 / hr (changed 2026-11-02 from $90 / 45 min). Wedding packages: 4 lessons $480, 8 lessons $960 (Most Popular), 12 lessons $1,320 (one lesson free).
 - **The hook is free:** a free 15-min consult call, booked on Cal.com (since 2026-11-02; Nolan has
   no fixed lesson location right now). Every Book button opens the scheduler
   (`nolanwaynedance/consult`, account `nolanwaynedance`, weekdays noon to 8pm and weekends 1 to 8pm Central, Google
@@ -105,25 +105,23 @@ Nolan Wayne. The site is also the portfolio piece for Nolan's dev business, **Wa
 
 # Site copy
 
-Nolan's voice and the banned-words list are in the global CLAUDE.md. For this site:
+Nolan's voice, banned words and the **customer-facing site copy guidelines** are in the global
+CLAUDE.md. Write to those guidelines from the start. For this site:
 
-- Applies to all copy: headlines, FAQs, pricing, forms, buttons, captions. A grammar fix is
-  also fixed into the voice.
-- Section headings and labels are plain: "Reviews", "Pricing", "Questions", "Results".
-  No idioms or wordplay ("On the record", "The rate", "From the studio to the spotlight" were
-  rejected 2026-11-02 as AI tells).
-- Sound like an expert stating how it works: "Yes." "Common." "Almost any." Then the method or
-  reason ("The tempo and structure of the song decide the style, and I match the dance to it.").
+- Applies to all copy: headlines, FAQs, pricing, forms, buttons, captions.
+- Most site copy is now Nolan's own (bio, FAQs, Styles, How it works, package lines). Keep it
+  verbatim; fix only clear typos and ask about anything else.
+- Headings are plain and familiar: "Reviews", "Pricing", "Frequently asked questions",
+  "Book your consultation today". No idioms or wordplay ("On the record", "The rate",
+  "From the studio to the spotlight" were rejected 2026-11-02).
 - Concrete dance terms over abstractions: "classic country", "a two-step to your song".
-- The beginner angle is the core pitch, stated with confidence ("Most of my couples start with
-  zero experience"), never coddled.
-- Rejected on 2026-11-02, don't repeat: "a few extra flourishes", "plays to both of your
-  strengths", "fits your vibe", "'80s power ballads", "comfortable dancing together"; and the
-  soft versions "Happens a lot.", "You'll both look good.", "that's fine". Also avoid "actually",
-  "perfect" as filler, "mission", "passion for", "tailored", "whatever your X".
-- Approved example:
-  > Common. I build the routine around both of you. The stronger dancer gets more to do, the
-  > other gets moves they can execute with confidence. On the floor, the gap won't show.
+- The beginner angle is the core pitch: "A lot of my students start with zero experience."
+- Avoid: "a few extra flourishes", "fits your vibe", "'80s power ballads", "mission",
+  "passion for", "perfect" as filler.
+- Example of the voice (Nolan, 2026-12-01):
+  > Pretty much. The tempo and structure of the song usually decide the style, but I'm flexible.
+  > I've built routines to everything from Ed Sheeran to classic country. No song yet? I'll help
+  > you pick one that works.
 
 ## Credibility lines
 
