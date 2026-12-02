@@ -641,3 +641,13 @@ figcaption a { color: var(--accent); }
 .pk-list .pk-desc { grid-column: 1 / -1; color: var(--ink-2); font-size: 0.95rem; }
 .pk-tag { font-style: normal; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); white-space: nowrap; order: 1; }
 .pk-list .s-main::after { order: 2; }
+
+/* Reviews: one wide featured quote above the 2x2; review form opener is a visible button */
+.pick-wide { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.pick-wide p:not(.stars) { max-width: 60rem; }
+.pick-wide p:not(.stars) + p { margin-top: 0.9rem; }
+.leave-word summary { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; padding: 1.5rem 0; }
+.leave-word[open] summary .arrow { transform: rotate(90deg); }
+.leave-word summary .btn .arrow { transition: transform 0.3s var(--ease); }
+.pick .r-date { display: block; margin-top: 0.35rem; padding-left: 2.4rem; letter-spacing: 0.08em; font-weight: 500; }
+.pick p:not(.stars) + p:not(.stars) { margin-top: 0.8rem; }

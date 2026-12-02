@@ -16,7 +16,7 @@ Nolan Wayne. The site is also the portfolio piece for Nolan's dev business, **Wa
   (International and American), Country, West Coast Swing; musical theatre as a kid;
   captain of the UT Austin Ballroom team in college; Masters-qualified on the UCWDC circuit
   (highest achievable level); competes at the Advanced level in WCS (WSDC Advanced);
-  DWTS Austin raises close to $3 million each year. The bio text is Nolan's (2026-12-01); keep it verbatim.
+  DWTS Austin raises close to $3 million each year; Nolan partnered Dana there (jive, placed second). The bio text is Nolan's (2026-12-01); keep it verbatim.
 - Results: 1st place Advanced Two-Step Jack & Jill (with Em Andrews, @emyandrews) and
   Strictly (with Kristina "Zaza" Casazza, @littlekzaza), Ask Me To Dance Wild West
   Competition, Cedar Park TX, 2026-06-12. Country Swing Finals at Forever Country (Dallas).

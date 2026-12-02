@@ -4,6 +4,7 @@ All notable changes to the Nolan Wayne Dance website (formerly Dance by Nolan, o
 
 ## 2026-12-01 (testing)
 
+- Home Reviews: Dana's review (Austin, TX, dated December 1, 2026) added at the end of More reviews. "Leave a review" is now a visible button on Home and Weddings.
 - Removed The Knot, WeddingWire and Brides of Austin from "As featured in" (Home strip removed; Weddings hero line now DWTS Austin only).
 
 
